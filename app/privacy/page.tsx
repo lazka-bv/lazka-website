@@ -47,8 +47,8 @@ export default function PrivacyPage() {
 
         <h2>Deze website en cookies</h2>
         <p>
-          Deze website plaatst geen cookies en gebruikt geen advertentie- of volgsoftware. De website draait bij Vercel; zoals elke webserver
-          verwerkt Vercel technische gegevens zoals uw IP-adres om de site veilig en bereikbaar te houden.
+          Deze website plaatst geen cookies en gebruikt geen advertentie- of volgsoftware. De website draait bij Cloudflare; zoals elke webserver
+          verwerkt Cloudflare technische gegevens zoals uw IP-adres om de site veilig en bereikbaar te houden.
         </p>
 
         <h2>Uw rechten</h2>
