@@ -3,8 +3,8 @@
 The public website of Lazka B.V. (bouw, renovatie en elektrotechniek, Drunen).
 Design direction C2 "Openheid".
 
-- Next.js (App Router), TypeScript, plain CSS (`app/globals.css`). All pages are static.
-- Hosted on Vercel (team LAZKA). Every push to `main` deploys to production; other branches get a preview URL.
+- Next.js (App Router), TypeScript, plain CSS (`app/globals.css`). `npm run build` exports the whole site as static files to `out/`, so any static host can serve it.
+- Redirects from the old lazka.nl pages and the security headers: `public/_redirects` and `public/_headers` (Cloudflare Pages format; on another host, set the same rules in its web server).
 - Fonts (Archivo, Inter, IBM Plex Mono) are bundled at build time, so visitors never connect to Google. The site sets no cookies.
 
 ## Pages
@@ -15,7 +15,7 @@ Design direction C2 "Openheid".
 | `/contact` | Offerte request. The form opens the visitor's mail app with the request filled in, to info@lazka.nl |
 | `/privacy` | Privacy statement |
 
-Old lazka.nl paths (`/projecten`, `/diensten/*`, `/werkwijze`, `/over-ons`) redirect to the matching homepage section (`next.config.ts`).
+Old lazka.nl paths (`/projecten`, `/diensten/*`, `/werkwijze`, `/over-ons`) redirect to the matching homepage section.
 
 ## Content rules
 
@@ -30,5 +30,5 @@ Contact details and towns live in `lib/site.ts`.
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # production build, must pass before merging
+npm run build    # static export to out/, must pass before merging
 ```
