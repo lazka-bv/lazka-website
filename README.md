@@ -4,7 +4,8 @@ The public website of Lazka B.V. (bouw, renovatie en elektrotechniek, Drunen).
 Design direction C2 "Openheid".
 
 - Next.js (App Router), TypeScript, plain CSS (`app/globals.css`). `npm run build` exports the whole site as static files to `out/`, so any static host can serve it.
-- Redirects from the old lazka.nl pages and the security headers: `public/_redirects` and `public/_headers` (Cloudflare Pages format; on another host, set the same rules in its web server).
+- Hosted on Cloudflare (Workers static assets, free plan), configured in `wrangler.jsonc`. Every push to `main` is built and deployed by Cloudflare Workers Builds (`npm run build`, then `npx wrangler deploy`).
+- Redirects from the old lazka.nl pages and the security headers: `public/_redirects` and `public/_headers`.
 - Fonts (Archivo, Inter, IBM Plex Mono) are bundled at build time, so visitors never connect to Google. The site sets no cookies.
 
 ## Pages

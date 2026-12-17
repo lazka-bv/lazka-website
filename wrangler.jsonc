@@ -1,0 +1,10 @@
+// Cloudflare Workers static assets: serves the exported site in out/.
+// Redirects and headers come from public/_redirects and public/_headers.
+{
+  "name": "lazka-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
