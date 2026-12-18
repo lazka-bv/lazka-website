@@ -60,14 +60,53 @@ export const services: Service[] = [
   },
 ];
 
-/** The worst things people expect from a verbouwing, and what Lazka does instead. */
-export const worst = [
-  { fear: "Niemand neemt op.", answer: "U hoort binnen één werkdag van ons." },
-  { fear: "De offerte laat weken op zich wachten.", answer: "U heeft hem binnen 5 werkdagen na de opname." },
-  { fear: "Halverwege komen er kosten bij.", answer: "Meerwerk alleen na uw akkoord, op een vooraf afgesproken prijs." },
-  { fear: "Er valt iets tegen, en u hoort het als laatste.", answer: "Valt er iets tegen, dan hoort u het direct van ons." },
-  { fear: "Drie bedrijven, drie planningen, niemand verantwoordelijk.", answer: "Bouw, renovatie en elektra in één team. U heeft één aanspreekpunt." },
-  { fear: "Na de oplevering is iedereen weg.", answer: "Onze service- en onderhoudsafdeling blijft bereikbaar, ook na de oplevering." },
+/** How a job runs, with the promise that goes with each step. Every promise is one Lazka already makes. */
+export const steps = [
+  {
+    title: "Opname",
+    promise: "Gratis en vrijblijvend",
+    text: "U hoort binnen één werkdag van ons. We komen langs, bekijken de situatie en bespreken wat u wilt en wat er kan.",
+  },
+  {
+    title: "Offerte",
+    promise: "Binnen 5 werkdagen",
+    text: "U krijgt een heldere offerte met planning en vaste afspraken, op papier.",
+  },
+  {
+    title: "Uitvoering",
+    promise: "Eén vast aanspreekpunt",
+    text: "Onze eigen vakmensen doen het werk. Meerwerk alleen na uw akkoord, en valt er iets tegen, dan hoort u het direct.",
+  },
+  {
+    title: "Oplevering",
+    promise: "En daarna bereikbaar",
+    text: "We controleren alles en leveren op, klaar voor gebruik. Onze service- en onderhoudsafdeling blijft bereikbaar.",
+  },
+];
+
+/** Questions and answers, as on lazka.nl. */
+export const faqs = [
+  { q: "Is een offerte vrijblijvend?", a: "Ja. De opname op locatie en de offerte zijn altijd gratis en zonder verplichtingen." },
+  {
+    q: "Ik weet nog niet precies wat ik wil. Kan ik toch een opname aanvragen?",
+    a: "Ja. Tijdens de opname bekijken we samen wat er kan en wat verstandig is. Daarna maken we de offerte.",
+  },
+  {
+    q: "Verzorgen jullie ook de elektra bij een verbouwing?",
+    a: "Ja. Bouw, renovatie, elektrotechniek en domotica zitten bij ons in één team. Dat geeft korte lijnen en één aanspreekpunt.",
+  },
+  {
+    q: "Hoe gaan jullie om met meerwerk?",
+    a: "Meerwerk voeren we alleen uit na uw akkoord, op een vooraf afgesproken prijs. Zo komt u niet voor verrassingen te staan.",
+  },
+  {
+    q: "Werken jullie ook voor bedrijven?",
+    a: "Ja. We werken voor particulieren en bedrijven, aan woningen en bedrijfspanden. Ook projectmatig onderhoud van woonwijken en het ombouwen van een bedrijfspand naar woonruimte doen we.",
+  },
+  {
+    q: "In welke regio werken jullie?",
+    a: "Vanuit ons kantoor in Drunen werken we in Drunen, Heusden, Waalwijk, 's-Hertogenbosch, Vught, Tilburg, Boxtel en Oss. Ligt uw project verder weg? Neem gerust contact op, dan kijken we wat er kan.",
+  },
 ];
 
 /**

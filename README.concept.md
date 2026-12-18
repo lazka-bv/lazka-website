@@ -7,10 +7,10 @@ A design concept for lazka.nl, on branch `concept-mau`. Not for production; the 
 | Idea (Mau) | Here |
 |---|---|
 | "Begin with fact-based optimism" | 96% binnen planning as 96 of 100 squares, filled one by one in the hero |
-| "Design the invisible" | Werkwijze: a wall that opens into its three layers, one per trade |
-| MC24 "Always search for the worst" | Wat kan er misgaan: the fears about verbouwen, struck through one by one, next to what Lazka does |
-| Incomplete Manifesto 17, the blank point | The last row is empty: tell us your own worry |
-| Incomplete Manifesto 9 "Begin anywhere" | Begin waar u wilt: phone, mail or opname |
+| Show the process, not the product | Zo werken we: four steps on a line that fills as you scroll, each with its promise |
+| "Begin anywhere" | Begin waar u wilt: phone, mail or opname, under the roof of the logo drawn as a line |
+
+Kerim dropped "Achter de muur" (the wall), "Wat kan er misgaan?" (too gloomy) and the bus photo (too clearly AI) on 2026-12-18; their place went to the steps, the questions from lazka.nl and the drawn roof.
 
 Pages: `/`, `/contact` ("Vanuit Drunen actief in het hart van Brabant": the eight towns on an aerial photo of the region from Beeldmateriaal Nederland via PDOK, CC BY 4.0 and credited on the page, with lines drawn from Drunen in code; positions from PDOK Locatieserver), `/vacatures` (allround loodgieter / installatiemonteur, stukadoor, tegelzetter and metselaar, plus an open application), `/privacy`.
 

@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { InView } from "@/components/InView";
-import { Wall } from "@/components/Wall";
-import { services, worst } from "@/lib/concept";
+import { JsonLd } from "@/components/JsonLd";
+import { Roof } from "@/components/Roof";
+import { Steps } from "@/components/Steps";
+import { faqs, services } from "@/lib/concept";
 import { site } from "@/lib/site";
 
 const opnameMail = `mailto:${site.email}?subject=${encodeURIComponent("Aanvraag gratis opname")}&body=${encodeURIComponent(
@@ -80,45 +82,11 @@ export default function Home() {
       <section className="section section--paper" id="werkwijze" aria-labelledby="werkwijze-title">
         <div className="section__head">
           <h2 id="werkwijze-title" className="section__title">
-            Eén team, tot achter de muur
+            Zo werken we
           </h2>
-          <p>
-            U ziet straks alleen de buitenste laag. Daarachter zitten de installatie en de constructie. Wij werken aan alle drie, in één team,
-            dus we plannen ze ook samen.
-          </p>
+          <p>Vier stappen van uw eerste vraag tot de oplevering. Bij elke stap weet u wat u van ons krijgt.</p>
         </div>
-        <Wall />
-      </section>
-
-      <section className="section section--copper" aria-labelledby="ergste-title">
-        <div className="section__head">
-          <h2 id="ergste-title" className="section__title">
-            Wat kan er misgaan?
-          </h2>
-          <p>We beginnen bij het ergste wat u over verbouwen hoort. Daar hebben we onze afspraken op gemaakt.</p>
-        </div>
-        <InView as="ul" className="worst" threshold={0.2}>
-          {worst.map((w, i) => (
-            <li key={w.fear} className="worst__row" style={{ "--i": i } as React.CSSProperties}>
-              <p className="worst__fear">
-                <span className="sr-only">Wat u vreest: </span>
-                <s>{w.fear}</s>
-              </p>
-              <p className="worst__answer">
-                <span className="sr-only">Wat wij doen: </span>
-                {w.answer}
-              </p>
-            </li>
-          ))}
-          <li className="worst__row worst__row--open">
-            <p className="worst__fear" aria-label="Uw eigen zorg">
-              <span className="worst__blank" aria-hidden="true" />
-            </p>
-            <p className="worst__answer">
-              Staat uw grootste zorg er niet bij? <Link href="/contact">Vertel het ons</Link>, dan zeggen we eerlijk wat we eraan doen.
-            </p>
-          </li>
-        </InView>
+        <Steps />
       </section>
 
       <section className="project" id="projecten" aria-labelledby="project-title">
@@ -147,7 +115,36 @@ export default function Home() {
         </figure>
       </section>
 
-      <section className="section jobs" aria-labelledby="jobs-title">
+      <section className="section section--copper" id="vragen" aria-labelledby="vragen-title">
+        <div className="faq">
+          <div className="faq__head">
+            <h2 id="vragen-title" className="section__title">
+              Veelgestelde vragen
+            </h2>
+            <p>
+              Staat uw vraag er niet bij? Bel <a href={site.phoneHref}>{site.phoneDisplay}</a> of{" "}
+              <Link href="/contact">neem contact op</Link>.
+            </p>
+          </div>
+          <div className="faq__list">
+            {faqs.map((f) => (
+              <details key={f.q} className="faq__item">
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          }}
+        />
+      </section>
+
+      <section className="section" aria-labelledby="jobs-title">
         <div className="jobs__inner">
           <h2 id="jobs-title" className="section__title">
             Werken bij Lazka
@@ -172,13 +169,7 @@ export default function Home() {
             </h2>
             <p>Bel, mail of vraag direct een opname aan. De opname is gratis en vrijblijvend, de offerte volgt binnen 5 werkdagen.</p>
           </div>
-          <Image
-            src="/images/lazka-bus.jpg"
-            alt="De zwarte Lazka-bus met de tekst We are builders, bij een bouwplaats"
-            width={440}
-            height={230}
-            className="begin__bus"
-          />
+          <Roof className="begin__roof" />
         </div>
         <ul className="begin__ways">
           <li>
