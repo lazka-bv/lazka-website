@@ -59,6 +59,14 @@
    "rgb": "140 94 64",
    "gebruik": "Koperkleurige tekst en links op wit of beton",
    "use": "Copper-coloured text and links on wit or beton"
+  },
+  {
+   "token": "grijs",
+   "naam": "Grijs",
+   "hex": "#9a9da1",
+   "rgb": "154 157 161",
+   "gebruik": "Alleen voor tekeningen op grafiet (de afwerking in de doorsnede)",
+   "use": "Only for drawings on grafiet (the afwerking in the house in section)"
   }
  ],
  "lettertype": {
@@ -82,6 +90,95 @@
   },
   "labels": {
    "gewicht": 650
+  },
+  "schaal": {
+   "vloeiend": {
+    "van": 360,
+    "tot": 1440
+   },
+   "stappen": [
+    {
+     "stap": "Display",
+     "token": "t-display",
+     "min": 40,
+     "max": 74,
+     "css": "clamp(2.5rem, 1.7917rem + 3.1481vw, 4.625rem)",
+     "gebruik": "alleen de openingsregel van de homepage",
+     "use": "the homepage's opening line only"
+    },
+    {
+     "stap": "H1",
+     "token": "t-h1",
+     "min": 36,
+     "max": 68,
+     "css": "clamp(2.25rem, 1.5833rem + 2.963vw, 4.25rem)",
+     "gebruik": "paginatitels, de afsluitende oproep",
+     "use": "page titles, the closing call to action"
+    },
+    {
+     "stap": "H2",
+     "token": "t-h2",
+     "min": 34,
+     "max": 60,
+     "css": "clamp(2.125rem, 1.5833rem + 2.4074vw, 3.75rem)",
+     "gebruik": "sectietitels, de projecttitel",
+     "use": "section titles, project title"
+    },
+    {
+     "stap": "H3",
+     "token": "t-h3",
+     "min": 26,
+     "max": 38,
+     "css": "clamp(1.625rem, 1.375rem + 1.1111vw, 2.375rem)",
+     "gebruik": "namen van diensten en vacatures",
+     "use": "service names, vacancy titles"
+    },
+    {
+     "stap": "H4",
+     "token": "t-h4",
+     "min": 20,
+     "max": 26,
+     "css": "clamp(1.25rem, 1.125rem + 0.5556vw, 1.625rem)",
+     "gebruik": "stappen, lijstlinks, contactwegen",
+     "use": "steps, list links, contact ways"
+    },
+    {
+     "stap": "Lead",
+     "token": "t-lead",
+     "min": 18,
+     "max": 22,
+     "css": "clamp(1.125rem, 1.0417rem + 0.3704vw, 1.375rem)",
+     "gebruik": "de tekst onder een kop, veelgestelde vragen",
+     "use": "the text under a heading, FAQ questions"
+    },
+    {
+     "stap": "Body",
+     "token": "t-body",
+     "min": 17,
+     "max": 17,
+     "css": "1.0625rem",
+     "gebruik": "lopende tekst",
+     "use": "text"
+    },
+    {
+     "stap": "Label",
+     "token": "t-label",
+     "min": 15,
+     "max": 15,
+     "css": "0.9375rem",
+     "gebruik": "labels en knoppen",
+     "use": "labels and buttons"
+    },
+    {
+     "stap": "Small",
+     "token": "t-small",
+     "min": 13,
+     "max": 13,
+     "css": "0.8125rem",
+     "gebruik": "bijschriften",
+     "use": "captions"
+    }
+   ]
   }
  },
  "logos": [
@@ -718,6 +815,14 @@
    "hoogte": 1080.0
   },
   {
+   "naam": "huis-doorsnede-donker",
+   "svg": "graphics/svg/huis-doorsnede-donker.svg",
+   "png": "graphics/png/huis-doorsnede-donker.png",
+   "pdf": null,
+   "breedte": 1232.0,
+   "hoogte": 1146.0
+  },
+  {
    "naam": "maatlijn-donker",
    "svg": "graphics/svg/maatlijn-donker.svg",
    "png": "graphics/png/maatlijn-donker.png",
@@ -817,6 +922,6 @@
  "fotos": [],
  "zip": {
   "pad": "lazka-brand-kit.zip",
-  "bytes": 3437118
+  "bytes": 3530419
  }
 }

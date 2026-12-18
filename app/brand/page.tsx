@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import type { CSSProperties } from "react";
 import { Archivo } from "next/font/google";
 import { Copy } from "./Copy";
 import "./brand.css";
 
 // lazka.nl/brand: Lazka's public brand kit. Everything it lists comes from public/brand/, which the
 // vault's brand kit tool writes (brain-lazka, Brand/tools/brandkit.py publish). Change the kit there,
-// not in public/brand/. The page has its own styles, all under .bk, and shares nothing else.
+// not in public/brand/. The page has its own styles, all under .bk, and shares nothing else. Its colours and
+// type scale are brand.json's, set as CSS variables on .bk, so the page follows Brand Look by itself.
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--bk-font", display: "swap" });
 
 export const metadata: Metadata = {
@@ -18,6 +20,7 @@ export const metadata: Metadata = {
 };
 
 type Kleur = { token: string; naam: string; hex: string; rgb: string; gebruik: string };
+type Stap = { stap: string; token: string; min: number; max: number; css: string; gebruik: string };
 type LogoFile = { naam: string; soort: string; kleur: string; svg: string; png: string[]; pdf: string | null };
 type Icoon = { naam: string; groep: string; label: string; svg: string };
 type Graphic = { naam: string; svg: string; png: string; pdf: string | null; breedte: number; hoogte: number };
@@ -25,7 +28,13 @@ type Foto = { project: string; soort: string; bijschrift: string; alt: string; b
 type Kit = {
   bijgewerkt: string;
   kleuren: Kleur[];
-  lettertype: { bestanden: string[] };
+  lettertype: {
+    bestanden: string[];
+    koppen: { gewicht: number; breedte: number };
+    tekst: { gewicht: number };
+    labels: { gewicht: number };
+    schaal: { vloeiend: { van: number; tot: number }; stappen: Stap[] };
+  };
   logos: LogoFile[];
   iconen: Icoon[];
   iconenSprite: string;
@@ -45,6 +54,12 @@ const iconSvg = (p: string) =>
     .replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 const mb = (bytes: number) => (bytes / 1_000_000).toLocaleString("nl-NL", { maximumFractionDigits: 1 });
 const datum = new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", year: "numeric" }).format(new Date(kit.bijgewerkt));
+const schaal = kit.lettertype.schaal;
+const tokens = Object.fromEntries([
+  ...kit.kleuren.map((k) => [`--bk-${k.token}`, k.hex]),
+  ...schaal.stappen.map((s) => [`--bk-${s.token}`, s.css]),
+]) as CSSProperties;
+const zin = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
 const soorten = [
   { soort: "logo", titel: "Logo met tagline", tekst: "Het volledige logo, vanaf 260 pixels of 55 millimeter breed." },
@@ -83,13 +98,14 @@ function fontPlek(f: string) {
   return ["-Variable", "Regular", "SemiBold", "-Bold", "ExtraBold"].findIndex((k) => naam.includes(k));
 }
 
-const graphicVolgorde = ["werkwijze", "maatlijn", "muur", "raster", "regio", "dak-patroon", "voor-na", "bouwbord"];
+const graphicVolgorde = ["huis-doorsnede", "werkwijze", "maatlijn", "muur", "raster", "regio", "dak-patroon", "voor-na", "bouwbord"];
 const graphicPlek = (naam: string) => graphicVolgorde.findIndex((k) => naam.startsWith(k));
 
 const groepen: Record<string, string> = { interface: "Interface", bouw: "Bouw", renovatie: "Renovatie en afbouw", elektra: "Elektrotechniek" };
 
 function graphicTekst(naam: string) {
   const delen: [string, string][] = [
+    ["huis-doorsnede", "Het huis in doorsnede: constructie, installatie en elektra, en afwerking"],
     ["maatlijn", "Van aanvraag tot offerte, op een maatlijn"],
     ["werkwijze", "De vier stappen: opname, plan, realisatie en oplevering"],
     ["muur-drie-lagen", "De muur in drie lagen: afwerking, installatie en constructie"],
@@ -107,6 +123,24 @@ function graphicTekst(naam: string) {
       : naam.match(/-(grafiet|beton|koper)$/)?.[1] ?? naam.match(/-(1x1|16x9)$/)?.[1]?.replace("x", ":") ?? "";
   return { basis, variant };
 }
+
+// The type scale: headings in heading type, the label step as a label, the rest as text.
+const soortStap = (s: Stap) => (/^t-(display|h\d)$/.test(s.token) ? "kop" : s.token === "t-label" ? "label" : "tekst");
+const maat = (s: Stap) => (s.min === s.max ? `${s.min} px` : `${s.min}–${s.max} px`);
+function gewicht(s: Stap) {
+  const { koppen, labels, tekst } = kit.lettertype;
+  if (soortStap(s) === "kop") return `Gewicht ${koppen.gewicht}, breedte ${koppen.breedte}`;
+  if (soortStap(s) === "label") return `Gewicht ${labels.gewicht}, geen hoofdletters`;
+  return `Gewicht ${tekst.gewicht}`;
+}
+
+// The main action on each background (Brand Look, Layout: action colours).
+const gronden = [
+  { grond: "licht", naam: "Op wit", knop: "grafiet", link: true, uitleg: "Knop in grafiet. Tekstlinks in koper donker, nooit in koper." },
+  { grond: "beton", naam: "Op beton", knop: "grafiet", link: true, uitleg: "Knop in grafiet. Tekstlinks in koper donker." },
+  { grond: "koper", naam: "Op koper", knop: "grafiet", link: false, uitleg: "Knop in grafiet, en alle tekst in grafiet." },
+  { grond: "donker", naam: "Op grafiet", knop: "koper", link: false, uitleg: "Knop in koper, met grafiet tekst." },
+];
 
 function Tekening() {
   // The logo as a construction drawing: its clear space and smallest size, measured.
@@ -145,7 +179,7 @@ export default function BrandPage() {
   const fonts = kit.lettertype.bestanden;
 
   return (
-    <div className={`bk ${archivo.variable}`}>
+    <div className={`bk ${archivo.variable}`} style={tokens}>
       <section className="bk-held" aria-labelledby="bk-titel">
         <div className="bk-held__tekst">
           <h1 id="bk-titel">Huisstijl van Lazka</h1>
@@ -251,10 +285,29 @@ export default function BrandPage() {
               </li>
             ))}
           </ul>
-          <p className="bk-noot">
-            Koper als tekst op wit alleen groot, vanaf 24 pixels. Voor koperkleurige tekst en links: koper donker. Voor drukwerk zijn nog geen CMYK- of
-            Pantone-waarden vastgelegd: vraag de drukker om een proef.
-          </p>
+          <ul className="bk-punten">
+            <li>Koper als tekst op wit alleen groot, vanaf 24 pixels. Voor koperkleurige tekst en links: koper donker.</li>
+            <li>Grijs alleen voor lijnen in tekeningen op grafiet, nooit voor tekst.</li>
+            <li>Voor drukwerk zijn nog geen CMYK- of Pantone-waarden vastgelegd: vraag de drukker om een proef.</li>
+          </ul>
+          <div className="bk-groep bk-groep--los">
+            <h3>Knoppen en links</h3>
+            <p className="bk-groep__tekst">
+              Eén hoofdactie per scherm, genoemd naar wat er gebeurt. De knop in het menu heet gewoon Contact.
+            </p>
+            <ul className="bk-acties">
+              {gronden.map((g) => (
+                <li key={g.grond}>
+                  <div className={`bk-acties__vlak bk-grond--${g.grond}`} aria-hidden="true">
+                    <span className={`bk-knop bk-knop--${g.knop}`}>Vraag een gratis opname aan</span>
+                    {g.link && <span className="bk-acties__link">Bel 0416 234 253</span>}
+                  </div>
+                  <p className="bk-acties__naam">{g.naam}</p>
+                  <p className="bk-acties__uitleg">{g.uitleg}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -264,29 +317,7 @@ export default function BrandPage() {
           <p>Eén letter: Archivo. Gratis, ook voor drukwerk, onder de SIL Open Font License.</p>
         </div>
         <div className="bk-sectie__body">
-          <div className="bk-letter">
-            <p className="bk-letter__groot" aria-hidden="true">
-              Aa
-            </p>
-            <dl className="bk-letter__rollen">
-              <div>
-                <dt>Koppen</dt>
-                <dd className="bk-letter__kop">Bouwen zonder omwegen.</dd>
-                <dd>Gewicht 800, breedte 108</dd>
-              </div>
-              <div>
-                <dt>Tekst</dt>
-                <dd className="bk-letter__tekst">U weet vooraf wat er gebeurt en wanneer.</dd>
-                <dd>Gewicht 400</dd>
-              </div>
-              <div>
-                <dt>Labels en knoppen</dt>
-                <dd className="bk-letter__label">Offerte aanvragen</dd>
-                <dd>Gewicht 650, geen hoofdletters</dd>
-              </div>
-            </dl>
-          </div>
-          <p className="bk-bestanden bk-bestanden--los">
+          <p className="bk-bestanden">
             {fonts
               .filter((f) => f.endsWith(".ttf"))
               .sort((a, b) => fontPlek(a) - fontPlek(b))
@@ -304,6 +335,29 @@ export default function BrandPage() {
               ))}
           </p>
           <p className="bk-noot">De vaste gewichten zijn voor Word, PowerPoint en Canva. In Google Documenten staat Archivo bij Meer lettertypen.</p>
+          <div className="bk-groep bk-groep--los">
+            <h3>Schaal op het scherm</h3>
+            <p className="bk-groep__tekst">
+              Eén maat per rol. Display tot en met Lead groeien mee met het scherm, van {schaal.vloeiend.van} tot {schaal.vloeiend.tot} pixels breed:
+              de voorbeelden staan op de maat van uw scherm.
+            </p>
+            <ul className="bk-schaal">
+              {schaal.stappen.map((s) => (
+                <li key={s.token}>
+                  <div className="bk-schaal__over">
+                    <p className="bk-schaal__stap">
+                      {s.stap} <span>{maat(s)}</span>
+                    </p>
+                    <p>{zin(s.gebruik)}</p>
+                    <p>{gewicht(s)}</p>
+                  </div>
+                  <p className={`bk-schaal__voorbeeld bk-schaal__voorbeeld--${soortStap(s)}`} style={{ fontSize: `var(--bk-${s.token})` }}>
+                    {soortStap(s) === "label" ? "Vraag een gratis opname aan" : "Bouwen zonder omwegen."}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -311,10 +365,11 @@ export default function BrandPage() {
         <div className="bk-sectie__kop">
           <h2 id="bk-iconen">Iconen</h2>
           <p>
-            {kit.iconen.length} eigen lijniconen op een raster van 24 pixels, lijndikte 1,7. Ze nemen de kleur van de tekst aan. Klik op een icoon om het
-            als SVG te downloaden.
+            {kit.iconen.length} eigen lijniconen op een raster van 24 pixels, lijndikte 1,7. Klik op een icoon om het als SVG te downloaden.
           </p>
-          <p className="bk-bestanden bk-bestanden--los">
+        </div>
+        <div className="bk-sectie__body">
+          <p className="bk-bestanden">
             <a href={href(kit.iconenSprite)} download>
               Alle iconen (SVG-sprite)
             </a>
@@ -322,8 +377,13 @@ export default function BrandPage() {
               Overzicht (PNG)
             </a>
           </p>
-        </div>
-        <div className="bk-sectie__body">
+          <ul className="bk-punten">
+            <li>In grafiet of wit: ze nemen de kleur van de tekst aan. Nooit gevuld, nooit gemengd met andere iconen.</li>
+            <li>
+              Naast tekst mogen ze koper of koper donker zijn, als markering bij een dienst of een contactweg, zoals onderaan deze pagina. Nooit als
+              enige drager van de betekenis.
+            </li>
+          </ul>
           {groepNamen.map((g) => (
             <div key={g} className="bk-groep">
               <h3>{groepen[g]}</h3>
@@ -419,9 +479,7 @@ export default function BrandPage() {
       <section className="bk-sectie" id="sjablonen" aria-labelledby="bk-sjablonen">
         <div className="bk-sectie__kop">
           <h2 id="bk-sjablonen">Sjablonen</h2>
-        </div>
-        <div className="bk-sectie__body">
-          <p className="bk-groep__tekst">
+          <p>
             Briefpapier, projectvoorstel, presentatie en e-mailhandtekening houden we intern, zodat niemand een offerte of factuur van Lazka kan
             nabootsen. Werkt u voor ons en heeft u er een nodig? Mail <a href="mailto:info@lazka.nl">info@lazka.nl</a>.
           </p>
@@ -453,7 +511,7 @@ export default function BrandPage() {
               <dt>
                 <a href="/brand/brand.json">brand.json</a>
               </dt>
-              <dd>Kleuren, lettertype en alle bestanden met hun adres, voor programma&apos;s en modellen.</dd>
+              <dd>Kleuren, lettertype met de schaal op het scherm, en alle bestanden met hun adres, voor programma&apos;s en modellen.</dd>
             </div>
             <div>
               <dt>
@@ -465,10 +523,24 @@ export default function BrandPage() {
         </div>
       </section>
 
-      <p className="bk-voet">
-        Bijgewerkt op {datum}. Vragen over de huisstijl: <a href="mailto:info@lazka.nl">info@lazka.nl</a> of{" "}
-        <a href="tel:+31416234253">0416 234 253</a>.
-      </p>
+      <div className="bk-voet">
+        <p className="bk-voet__vraag">Vragen over de huisstijl?</p>
+        <ul className="bk-voet__wegen">
+          <li>
+            <a href="mailto:info@lazka.nl">
+              <span className="bk-icoon" dangerouslySetInnerHTML={{ __html: iconSvg("icons/svg/mail.svg") }} />
+              info@lazka.nl
+            </a>
+          </li>
+          <li>
+            <a href="tel:+31416234253">
+              <span className="bk-icoon" dangerouslySetInnerHTML={{ __html: iconSvg("icons/svg/telefoon.svg") }} />
+              0416 234 253
+            </a>
+          </li>
+        </ul>
+        <p className="bk-voet__datum">Bijgewerkt op {datum}.</p>
+      </div>
     </div>
   );
 }
