@@ -9,7 +9,7 @@ export function Foot() {
     <footer className="foot">
       <div className="foot__grid">
         <div className="foot__brand">
-          <Logo width={170} ink="currentColor" />
+          <Logo width={170} />
           <p>Bouw, renovatie en elektrotechniek in één team, vanuit Drunen.</p>
         </div>
         <nav aria-label="Diensten">

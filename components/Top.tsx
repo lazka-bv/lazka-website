@@ -32,7 +32,7 @@ export function Top() {
     <header className={`top${open ? " is-open" : ""}`}>
       <div className="top__bar">
         <Link href="/" className="top__logo" aria-label="Lazka, naar de homepage">
-          <Logo width={150} ink="currentColor" />
+          <Logo width={150} />
         </Link>
         <nav aria-label="Hoofdmenu" className="top__nav">
           {links.map(([href, label]) => (
