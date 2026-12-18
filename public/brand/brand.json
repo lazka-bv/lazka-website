@@ -1,0 +1,822 @@
+{
+ "naam": "Lazka B.V.",
+ "bijgewerkt": "2026-12-18",
+ "uitleg": "https://lazka.nl/brand",
+ "agents": "/brand/AGENTS.md",
+ "kleuren": [
+  {
+   "token": "grafiet",
+   "naam": "Grafiet",
+   "hex": "#1a1c1e",
+   "rgb": "26 28 30",
+   "gebruik": "Tekst, logo, donkere vlakken, lijnen",
+   "use": "Text, logo, dark backgrounds, lines"
+  },
+  {
+   "token": "ink-2",
+   "naam": "Grafiet licht",
+   "hex": "#55595e",
+   "rgb": "85 89 94",
+   "gebruik": "Bijzaken en onderschriften",
+   "use": "Secondary text, captions"
+  },
+  {
+   "token": "wit",
+   "naam": "Wit",
+   "hex": "#ffffff",
+   "rgb": "255 255 255",
+   "gebruik": "Hoofdachtergrond, tekst op grafiet",
+   "use": "Main background, text on grafiet"
+  },
+  {
+   "token": "beton",
+   "naam": "Beton",
+   "hex": "#f3f2ef",
+   "rgb": "243 242 239",
+   "gebruik": "Tweede achtergrond, blokken",
+   "use": "Second background, blocks, cards"
+  },
+  {
+   "token": "lijn",
+   "naam": "Lijn",
+   "hex": "#d9d6d0",
+   "rgb": "217 214 208",
+   "gebruik": "Dunne scheidingslijnen op wit",
+   "use": "Thin dividers and borders on wit"
+  },
+  {
+   "token": "koper",
+   "naam": "Koper",
+   "hex": "#b58768",
+   "rgb": "181 135 104",
+   "gebruik": "Het dak in het logo, accenten, koperen vlakken, grote cijfers",
+   "use": "The roof in the logo, accents, copper sections, large numbers"
+  },
+  {
+   "token": "koper-inkt",
+   "naam": "Koper donker",
+   "hex": "#8c5e40",
+   "rgb": "140 94 64",
+   "gebruik": "Koperkleurige tekst en links op wit of beton",
+   "use": "Copper-coloured text and links on wit or beton"
+  }
+ ],
+ "lettertype": {
+  "familie": "Archivo",
+  "licentie": "SIL Open Font License 1.1",
+  "bestanden": [
+   "fonts/Archivo-Italic[wdth,wght].ttf",
+   "fonts/Archivo[wdth,wght].ttf",
+   "fonts/OFL.txt",
+   "fonts/static/Archivo-Bold.ttf",
+   "fonts/static/Archivo-ExtraBold.ttf",
+   "fonts/static/Archivo-Regular.ttf",
+   "fonts/static/Archivo-SemiBold.ttf"
+  ],
+  "koppen": {
+   "gewicht": 800,
+   "breedte": 108
+  },
+  "tekst": {
+   "gewicht": 400
+  },
+  "labels": {
+   "gewicht": 650
+  }
+ },
+ "logos": [
+  {
+   "naam": "lazka-dak-grafiet",
+   "soort": "dak",
+   "kleur": "grafiet",
+   "svg": "logos/svg/lazka-dak-grafiet.svg",
+   "png": [
+    "logos/png/lazka-dak-grafiet-256.png",
+    "logos/png/lazka-dak-grafiet-1024.png"
+   ],
+   "pdf": "logos/pdf/lazka-dak-grafiet.pdf"
+  },
+  {
+   "naam": "lazka-dak-koper",
+   "soort": "dak",
+   "kleur": "koper",
+   "svg": "logos/svg/lazka-dak-koper.svg",
+   "png": [
+    "logos/png/lazka-dak-koper-256.png",
+    "logos/png/lazka-dak-koper-1024.png"
+   ],
+   "pdf": "logos/pdf/lazka-dak-koper.pdf"
+  },
+  {
+   "naam": "lazka-dak-wit",
+   "soort": "dak",
+   "kleur": "wit",
+   "svg": "logos/svg/lazka-dak-wit.svg",
+   "png": [
+    "logos/png/lazka-dak-wit-256.png",
+    "logos/png/lazka-dak-wit-1024.png"
+   ],
+   "pdf": "logos/pdf/lazka-dak-wit.pdf"
+  },
+  {
+   "naam": "lazka-dak-zwart",
+   "soort": "dak",
+   "kleur": "zwart",
+   "svg": "logos/svg/lazka-dak-zwart.svg",
+   "png": [
+    "logos/png/lazka-dak-zwart-256.png",
+    "logos/png/lazka-dak-zwart-1024.png"
+   ],
+   "pdf": "logos/pdf/lazka-dak-zwart.pdf"
+  },
+  {
+   "naam": "lazka-icoon-grafiet",
+   "soort": "icoon",
+   "kleur": "grafiet",
+   "svg": "logos/svg/lazka-icoon-grafiet.svg",
+   "png": [
+    "logos/png/lazka-icoon-grafiet-512.png",
+    "logos/png/lazka-icoon-grafiet-1024.png"
+   ],
+   "pdf": "logos/pdf/lazka-icoon-grafiet.pdf"
+  },
+  {
+   "naam": "lazka-icoon-koper",
+   "soort": "icoon",
+   "kleur": "koper",
+   "svg": "logos/svg/lazka-icoon-koper.svg",
+   "png": [
+    "logos/png/lazka-icoon-koper-512.png",
+    "logos/png/lazka-icoon-koper-1024.png"
+   ],
+   "pdf": "logos/pdf/lazka-icoon-koper.pdf"
+  },
+  {
+   "naam": "lazka-logo-grafiet-mono",
+   "soort": "logo",
+   "kleur": "grafiet-mono",
+   "svg": "logos/svg/lazka-logo-grafiet-mono.svg",
+   "png": [
+    "logos/png/lazka-logo-grafiet-mono-600.png",
+    "logos/png/lazka-logo-grafiet-mono-1200.png",
+    "logos/png/lazka-logo-grafiet-mono-2400.png"
+   ],
+   "pdf": "logos/pdf/lazka-logo-grafiet-mono.pdf"
+  },
+  {
+   "naam": "lazka-logo-grafiet",
+   "soort": "logo",
+   "kleur": "grafiet",
+   "svg": "logos/svg/lazka-logo-grafiet.svg",
+   "png": [
+    "logos/png/lazka-logo-grafiet-600.png",
+    "logos/png/lazka-logo-grafiet-1200.png",
+    "logos/png/lazka-logo-grafiet-2400.png"
+   ],
+   "pdf": "logos/pdf/lazka-logo-grafiet.pdf"
+  },
+  {
+   "naam": "lazka-logo-wit-mono",
+   "soort": "logo",
+   "kleur": "wit-mono",
+   "svg": "logos/svg/lazka-logo-wit-mono.svg",
+   "png": [
+    "logos/png/lazka-logo-wit-mono-600.png",
+    "logos/png/lazka-logo-wit-mono-1200.png",
+    "logos/png/lazka-logo-wit-mono-2400.png"
+   ],
+   "pdf": "logos/pdf/lazka-logo-wit-mono.pdf"
+  },
+  {
+   "naam": "lazka-logo-wit",
+   "soort": "logo",
+   "kleur": "wit",
+   "svg": "logos/svg/lazka-logo-wit.svg",
+   "png": [
+    "logos/png/lazka-logo-wit-600.png",
+    "logos/png/lazka-logo-wit-1200.png",
+    "logos/png/lazka-logo-wit-2400.png"
+   ],
+   "pdf": "logos/pdf/lazka-logo-wit.pdf"
+  },
+  {
+   "naam": "lazka-logo-zwart",
+   "soort": "logo",
+   "kleur": "zwart",
+   "svg": "logos/svg/lazka-logo-zwart.svg",
+   "png": [
+    "logos/png/lazka-logo-zwart-600.png",
+    "logos/png/lazka-logo-zwart-1200.png",
+    "logos/png/lazka-logo-zwart-2400.png"
+   ],
+   "pdf": "logos/pdf/lazka-logo-zwart.pdf"
+  },
+  {
+   "naam": "lazka-woordmerk-grafiet-mono",
+   "soort": "woordmerk",
+   "kleur": "grafiet-mono",
+   "svg": "logos/svg/lazka-woordmerk-grafiet-mono.svg",
+   "png": [
+    "logos/png/lazka-woordmerk-grafiet-mono-600.png",
+    "logos/png/lazka-woordmerk-grafiet-mono-1200.png",
+    "logos/png/lazka-woordmerk-grafiet-mono-2400.png"
+   ],
+   "pdf": "logos/pdf/lazka-woordmerk-grafiet-mono.pdf"
+  },
+  {
+   "naam": "lazka-woordmerk-grafiet",
+   "soort": "woordmerk",
+   "kleur": "grafiet",
+   "svg": "logos/svg/lazka-woordmerk-grafiet.svg",
+   "png": [
+    "logos/png/lazka-woordmerk-grafiet-600.png",
+    "logos/png/lazka-woordmerk-grafiet-1200.png",
+    "logos/png/lazka-woordmerk-grafiet-2400.png"
+   ],
+   "pdf": "logos/pdf/lazka-woordmerk-grafiet.pdf"
+  },
+  {
+   "naam": "lazka-woordmerk-wit-mono",
+   "soort": "woordmerk",
+   "kleur": "wit-mono",
+   "svg": "logos/svg/lazka-woordmerk-wit-mono.svg",
+   "png": [
+    "logos/png/lazka-woordmerk-wit-mono-600.png",
+    "logos/png/lazka-woordmerk-wit-mono-1200.png",
+    "logos/png/lazka-woordmerk-wit-mono-2400.png"
+   ],
+   "pdf": "logos/pdf/lazka-woordmerk-wit-mono.pdf"
+  },
+  {
+   "naam": "lazka-woordmerk-wit",
+   "soort": "woordmerk",
+   "kleur": "wit",
+   "svg": "logos/svg/lazka-woordmerk-wit.svg",
+   "png": [
+    "logos/png/lazka-woordmerk-wit-600.png",
+    "logos/png/lazka-woordmerk-wit-1200.png",
+    "logos/png/lazka-woordmerk-wit-2400.png"
+   ],
+   "pdf": "logos/pdf/lazka-woordmerk-wit.pdf"
+  },
+  {
+   "naam": "lazka-woordmerk-zwart",
+   "soort": "woordmerk",
+   "kleur": "zwart",
+   "svg": "logos/svg/lazka-woordmerk-zwart.svg",
+   "png": [
+    "logos/png/lazka-woordmerk-zwart-600.png",
+    "logos/png/lazka-woordmerk-zwart-1200.png",
+    "logos/png/lazka-woordmerk-zwart-2400.png"
+   ],
+   "pdf": "logos/pdf/lazka-woordmerk-zwart.pdf"
+  }
+ ],
+ "iconen": [
+  {
+   "naam": "pijl-rechts",
+   "groep": "interface",
+   "label": "Pijl rechts",
+   "svg": "icons/svg/pijl-rechts.svg"
+  },
+  {
+   "naam": "pijl-links",
+   "groep": "interface",
+   "label": "Pijl links",
+   "svg": "icons/svg/pijl-links.svg"
+  },
+  {
+   "naam": "pijl-omlaag",
+   "groep": "interface",
+   "label": "Pijl omlaag",
+   "svg": "icons/svg/pijl-omlaag.svg"
+  },
+  {
+   "naam": "extern",
+   "groep": "interface",
+   "label": "Externe link",
+   "svg": "icons/svg/extern.svg"
+  },
+  {
+   "naam": "download",
+   "groep": "interface",
+   "label": "Download",
+   "svg": "icons/svg/download.svg"
+  },
+  {
+   "naam": "plus",
+   "groep": "interface",
+   "label": "Plus",
+   "svg": "icons/svg/plus.svg"
+  },
+  {
+   "naam": "min",
+   "groep": "interface",
+   "label": "Min",
+   "svg": "icons/svg/min.svg"
+  },
+  {
+   "naam": "vinkje",
+   "groep": "interface",
+   "label": "Vinkje",
+   "svg": "icons/svg/vinkje.svg"
+  },
+  {
+   "naam": "sluiten",
+   "groep": "interface",
+   "label": "Sluiten",
+   "svg": "icons/svg/sluiten.svg"
+  },
+  {
+   "naam": "menu",
+   "groep": "interface",
+   "label": "Menu",
+   "svg": "icons/svg/menu.svg"
+  },
+  {
+   "naam": "zoeken",
+   "groep": "interface",
+   "label": "Zoeken",
+   "svg": "icons/svg/zoeken.svg"
+  },
+  {
+   "naam": "info",
+   "groep": "interface",
+   "label": "Info",
+   "svg": "icons/svg/info.svg"
+  },
+  {
+   "naam": "let-op",
+   "groep": "interface",
+   "label": "Let op",
+   "svg": "icons/svg/let-op.svg"
+  },
+  {
+   "naam": "telefoon",
+   "groep": "interface",
+   "label": "Telefoon",
+   "svg": "icons/svg/telefoon.svg"
+  },
+  {
+   "naam": "mail",
+   "groep": "interface",
+   "label": "Mail",
+   "svg": "icons/svg/mail.svg"
+  },
+  {
+   "naam": "bericht",
+   "groep": "interface",
+   "label": "Bericht",
+   "svg": "icons/svg/bericht.svg"
+  },
+  {
+   "naam": "locatie",
+   "groep": "interface",
+   "label": "Locatie",
+   "svg": "icons/svg/locatie.svg"
+  },
+  {
+   "naam": "klok",
+   "groep": "interface",
+   "label": "Klok",
+   "svg": "icons/svg/klok.svg"
+  },
+  {
+   "naam": "kalender",
+   "groep": "interface",
+   "label": "Kalender",
+   "svg": "icons/svg/kalender.svg"
+  },
+  {
+   "naam": "persoon",
+   "groep": "interface",
+   "label": "Persoon",
+   "svg": "icons/svg/persoon.svg"
+  },
+  {
+   "naam": "camera",
+   "groep": "interface",
+   "label": "Camera",
+   "svg": "icons/svg/camera.svg"
+  },
+  {
+   "naam": "foto",
+   "groep": "interface",
+   "label": "Foto",
+   "svg": "icons/svg/foto.svg"
+  },
+  {
+   "naam": "voor-na",
+   "groep": "interface",
+   "label": "Voor en na",
+   "svg": "icons/svg/voor-na.svg"
+  },
+  {
+   "naam": "document",
+   "groep": "interface",
+   "label": "Document",
+   "svg": "icons/svg/document.svg"
+  },
+  {
+   "naam": "euro",
+   "groep": "interface",
+   "label": "Euro",
+   "svg": "icons/svg/euro.svg"
+  },
+  {
+   "naam": "ster",
+   "groep": "interface",
+   "label": "Review",
+   "svg": "icons/svg/ster.svg"
+  },
+  {
+   "naam": "schild",
+   "groep": "interface",
+   "label": "Garantie",
+   "svg": "icons/svg/schild.svg"
+  },
+  {
+   "naam": "sleutel",
+   "groep": "interface",
+   "label": "Oplevering",
+   "svg": "icons/svg/sleutel.svg"
+  },
+  {
+   "naam": "klembord",
+   "groep": "interface",
+   "label": "Van plan tot oplevering",
+   "svg": "icons/svg/klembord.svg"
+  },
+  {
+   "naam": "helm",
+   "groep": "interface",
+   "label": "Vakmensen",
+   "svg": "icons/svg/helm.svg"
+  },
+  {
+   "naam": "bus",
+   "groep": "interface",
+   "label": "Wij komen langs",
+   "svg": "icons/svg/bus.svg"
+  },
+  {
+   "naam": "planning",
+   "groep": "interface",
+   "label": "Planning",
+   "svg": "icons/svg/planning.svg"
+  },
+  {
+   "naam": "hamer",
+   "groep": "bouw",
+   "label": "Bouw",
+   "svg": "icons/svg/hamer.svg"
+  },
+  {
+   "naam": "fundering",
+   "groep": "bouw",
+   "label": "Fundering",
+   "svg": "icons/svg/fundering.svg"
+  },
+  {
+   "naam": "metselwerk",
+   "groep": "bouw",
+   "label": "Metselwerk",
+   "svg": "icons/svg/metselwerk.svg"
+  },
+  {
+   "naam": "dak",
+   "groep": "bouw",
+   "label": "Dak",
+   "svg": "icons/svg/dak.svg"
+  },
+  {
+   "naam": "aanbouw",
+   "groep": "bouw",
+   "label": "Aanbouw",
+   "svg": "icons/svg/aanbouw.svg"
+  },
+  {
+   "naam": "woning",
+   "groep": "bouw",
+   "label": "Woning",
+   "svg": "icons/svg/woning.svg"
+  },
+  {
+   "naam": "bedrijfspand",
+   "groep": "bouw",
+   "label": "Bedrijfspand",
+   "svg": "icons/svg/bedrijfspand.svg"
+  },
+  {
+   "naam": "kozijn",
+   "groep": "bouw",
+   "label": "Kozijn",
+   "svg": "icons/svg/kozijn.svg"
+  },
+  {
+   "naam": "deur",
+   "groep": "bouw",
+   "label": "Deur",
+   "svg": "icons/svg/deur.svg"
+  },
+  {
+   "naam": "trap",
+   "groep": "bouw",
+   "label": "Trap",
+   "svg": "icons/svg/trap.svg"
+  },
+  {
+   "naam": "timmerwerk",
+   "groep": "bouw",
+   "label": "Timmerwerk",
+   "svg": "icons/svg/timmerwerk.svg"
+  },
+  {
+   "naam": "rolmaat",
+   "groep": "bouw",
+   "label": "Inmeten",
+   "svg": "icons/svg/rolmaat.svg"
+  },
+  {
+   "naam": "waterpas",
+   "groep": "bouw",
+   "label": "Waterpas",
+   "svg": "icons/svg/waterpas.svg"
+  },
+  {
+   "naam": "tekening",
+   "groep": "bouw",
+   "label": "Tekening",
+   "svg": "icons/svg/tekening.svg"
+  },
+  {
+   "naam": "afmeting",
+   "groep": "bouw",
+   "label": "Afmeting",
+   "svg": "icons/svg/afmeting.svg"
+  },
+  {
+   "naam": "vergunning",
+   "groep": "bouw",
+   "label": "Vergunning",
+   "svg": "icons/svg/vergunning.svg"
+  },
+  {
+   "naam": "sloop",
+   "groep": "bouw",
+   "label": "Sloopwerk",
+   "svg": "icons/svg/sloop.svg"
+  },
+  {
+   "naam": "verfroller",
+   "groep": "renovatie",
+   "label": "Renovatie",
+   "svg": "icons/svg/verfroller.svg"
+  },
+  {
+   "naam": "stucwerk",
+   "groep": "renovatie",
+   "label": "Stucwerk",
+   "svg": "icons/svg/stucwerk.svg"
+  },
+  {
+   "naam": "tegelwerk",
+   "groep": "renovatie",
+   "label": "Tegelwerk",
+   "svg": "icons/svg/tegelwerk.svg"
+  },
+  {
+   "naam": "isolatie",
+   "groep": "renovatie",
+   "label": "Isolatie",
+   "svg": "icons/svg/isolatie.svg"
+  },
+  {
+   "naam": "badkamer",
+   "groep": "renovatie",
+   "label": "Badkamer",
+   "svg": "icons/svg/badkamer.svg"
+  },
+  {
+   "naam": "keuken",
+   "groep": "renovatie",
+   "label": "Keuken",
+   "svg": "icons/svg/keuken.svg"
+  },
+  {
+   "naam": "verwarming",
+   "groep": "renovatie",
+   "label": "Verwarming",
+   "svg": "icons/svg/verwarming.svg"
+  },
+  {
+   "naam": "kraan",
+   "groep": "renovatie",
+   "label": "Loodgieterswerk",
+   "svg": "icons/svg/kraan.svg"
+  },
+  {
+   "naam": "bliksem",
+   "groep": "elektra",
+   "label": "Elektrotechniek",
+   "svg": "icons/svg/bliksem.svg"
+  },
+  {
+   "naam": "groepenkast",
+   "groep": "elektra",
+   "label": "Groepenkast",
+   "svg": "icons/svg/groepenkast.svg"
+  },
+  {
+   "naam": "stopcontact",
+   "groep": "elektra",
+   "label": "Stopcontact",
+   "svg": "icons/svg/stopcontact.svg"
+  },
+  {
+   "naam": "schakelaar",
+   "groep": "elektra",
+   "label": "Schakelaar",
+   "svg": "icons/svg/schakelaar.svg"
+  },
+  {
+   "naam": "lamp",
+   "groep": "elektra",
+   "label": "Verlichting",
+   "svg": "icons/svg/lamp.svg"
+  },
+  {
+   "naam": "laadpaal",
+   "groep": "elektra",
+   "label": "Laadpaal",
+   "svg": "icons/svg/laadpaal.svg"
+  },
+  {
+   "naam": "zonnepaneel",
+   "groep": "elektra",
+   "label": "Zonnepanelen",
+   "svg": "icons/svg/zonnepaneel.svg"
+  },
+  {
+   "naam": "thuisbatterij",
+   "groep": "elektra",
+   "label": "Thuisbatterij",
+   "svg": "icons/svg/thuisbatterij.svg"
+  },
+  {
+   "naam": "domotica",
+   "groep": "elektra",
+   "label": "Domotica",
+   "svg": "icons/svg/domotica.svg"
+  },
+  {
+   "naam": "warmtepomp",
+   "groep": "elektra",
+   "label": "Warmtepomp",
+   "svg": "icons/svg/warmtepomp.svg"
+  },
+  {
+   "naam": "kabel",
+   "groep": "elektra",
+   "label": "Bekabeling",
+   "svg": "icons/svg/kabel.svg"
+  }
+ ],
+ "iconenSprite": "icons/lazka-iconen.svg",
+ "iconenOverzicht": "icons/lazka-iconen-overzicht.png",
+ "graphics": [
+  {
+   "naam": "bouwbord-grotestraat-133",
+   "svg": "graphics/svg/bouwbord-grotestraat-133.svg",
+   "png": "graphics/png/bouwbord-grotestraat-133.png",
+   "pdf": "graphics/pdf/bouwbord-grotestraat-133.pdf",
+   "breedte": 3000.0,
+   "hoogte": 2000.0
+  },
+  {
+   "naam": "dak-patroon-beton",
+   "svg": "graphics/svg/dak-patroon-beton.svg",
+   "png": "graphics/png/dak-patroon-beton.png",
+   "pdf": null,
+   "breedte": 1920.0,
+   "hoogte": 1080.0
+  },
+  {
+   "naam": "dak-patroon-grafiet",
+   "svg": "graphics/svg/dak-patroon-grafiet.svg",
+   "png": "graphics/png/dak-patroon-grafiet.png",
+   "pdf": null,
+   "breedte": 1920.0,
+   "hoogte": 1080.0
+  },
+  {
+   "naam": "dak-patroon-koper",
+   "svg": "graphics/svg/dak-patroon-koper.svg",
+   "png": "graphics/png/dak-patroon-koper.png",
+   "pdf": null,
+   "breedte": 1920.0,
+   "hoogte": 1080.0
+  },
+  {
+   "naam": "maatlijn-donker",
+   "svg": "graphics/svg/maatlijn-donker.svg",
+   "png": "graphics/png/maatlijn-donker.png",
+   "pdf": null,
+   "breedte": 1400.0,
+   "hoogte": 430.0
+  },
+  {
+   "naam": "maatlijn-licht",
+   "svg": "graphics/svg/maatlijn-licht.svg",
+   "png": "graphics/png/maatlijn-licht.png",
+   "pdf": null,
+   "breedte": 1400.0,
+   "hoogte": 430.0
+  },
+  {
+   "naam": "muur-drie-lagen-donker",
+   "svg": "graphics/svg/muur-drie-lagen-donker.svg",
+   "png": "graphics/png/muur-drie-lagen-donker.png",
+   "pdf": null,
+   "breedte": 1440.0,
+   "hoogte": 898.0
+  },
+  {
+   "naam": "muur-drie-lagen-licht",
+   "svg": "graphics/svg/muur-drie-lagen-licht.svg",
+   "png": "graphics/png/muur-drie-lagen-licht.png",
+   "pdf": null,
+   "breedte": 1440.0,
+   "hoogte": 898.0
+  },
+  {
+   "naam": "raster-96-donker",
+   "svg": "graphics/svg/raster-96-donker.svg",
+   "png": "graphics/png/raster-96-donker.png",
+   "pdf": null,
+   "breedte": 600.0,
+   "hoogte": 712.0
+  },
+  {
+   "naam": "raster-96-licht",
+   "svg": "graphics/svg/raster-96-licht.svg",
+   "png": "graphics/png/raster-96-licht.png",
+   "pdf": null,
+   "breedte": 600.0,
+   "hoogte": 712.0
+  },
+  {
+   "naam": "regio-donker",
+   "svg": "graphics/svg/regio-donker.svg",
+   "png": "graphics/png/regio-donker.png",
+   "pdf": null,
+   "breedte": 1600.0,
+   "hoogte": 1269.0
+  },
+  {
+   "naam": "regio-licht",
+   "svg": "graphics/svg/regio-licht.svg",
+   "png": "graphics/png/regio-licht.png",
+   "pdf": null,
+   "breedte": 1600.0,
+   "hoogte": 1269.0
+  },
+  {
+   "naam": "voor-na-opmaak-16x9",
+   "svg": "graphics/svg/voor-na-opmaak-16x9.svg",
+   "png": "graphics/png/voor-na-opmaak-16x9.png",
+   "pdf": null,
+   "breedte": 1920.0,
+   "hoogte": 1080.0
+  },
+  {
+   "naam": "voor-na-opmaak-1x1",
+   "svg": "graphics/svg/voor-na-opmaak-1x1.svg",
+   "png": "graphics/png/voor-na-opmaak-1x1.png",
+   "pdf": null,
+   "breedte": 1080.0,
+   "hoogte": 1080.0
+  },
+  {
+   "naam": "werkwijze-donker",
+   "svg": "graphics/svg/werkwijze-donker.svg",
+   "png": "graphics/png/werkwijze-donker.png",
+   "pdf": null,
+   "breedte": 1600.0,
+   "hoogte": 600.0
+  },
+  {
+   "naam": "werkwijze-licht",
+   "svg": "graphics/svg/werkwijze-licht.svg",
+   "png": "graphics/png/werkwijze-licht.png",
+   "pdf": null,
+   "breedte": 1600.0,
+   "hoogte": 600.0
+  }
+ ],
+ "fotos": [],
+ "zip": {
+  "pad": "lazka-brand-kit.zip",
+  "bytes": 3437126
+ }
+}
