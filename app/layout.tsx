@@ -10,13 +10,52 @@ const grotesk = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Lazka | Bouw, renovatie en elektrotechniek in Drunen",
-  description: "Concept voor de website van Lazka, bouw, renovatie en elektrotechniek in één team uit Drunen.",
-  robots: { index: false, follow: false },
+  title: {
+    default: "Lazka | Bouw, renovatie en elektrotechniek in Drunen",
+    template: "%s | Lazka",
+  },
+  description: site.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "nl_NL",
+    url: site.url,
+    siteName: "Lazka",
+    title: "Lazka | Bouw, renovatie en elektrotechniek",
+    description: site.description,
+    images: [{ url: "/images/grotestraat-133-impressie.webp", width: 1920, height: 1546, alt: "Impressie van Grotestraat 133 in Drunen" }],
+  },
 };
 
 export const viewport: Viewport = {
   themeColor: "#1a1c1e",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "GeneralContractor",
+  name: site.name,
+  url: site.url,
+  email: site.email,
+  telephone: site.phone,
+  logo: `${site.url}/icon.svg`,
+  image: `${site.url}/images/grotestraat-133-impressie.webp`,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.street,
+    postalCode: site.postalCode,
+    addressLocality: site.city,
+    addressCountry: "NL",
+  },
+  areaServed: site.towns.map((name) => ({ "@type": "City", name })),
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "07:30",
+      closes: "17:00",
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -29,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Top />
         {children}
         <Foot />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>
   );

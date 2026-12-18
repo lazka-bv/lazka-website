@@ -3,7 +3,8 @@ import { Here } from "@/components/Region";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact | Lazka",
+  title: "Contact",
+  alternates: { canonical: "/contact" },
   description: "Bel, mail of kom langs bij Lazka aan De Bosschen 12 in Drunen.",
 };
 

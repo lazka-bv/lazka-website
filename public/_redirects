@@ -1,1 +1,10 @@
-# Old lazka.nl paths without a page of their own get the 404 page, which links to every section.
+# Old lazka.nl pages point to the matching section of the new homepage.
+/projecten /#projecten 301
+/projecten/* /#projecten 301
+/diensten /#diensten 301
+/diensten/* /#diensten 301
+/werkwijze /#werkwijze 301
+/over-ons / 301
+/vacature /vacatures 301
+/vacature/* /vacatures 301
+/werken-bij /vacatures 301

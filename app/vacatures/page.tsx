@@ -4,7 +4,8 @@ import { services, vacatures } from "@/lib/concept";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Vacatures | Lazka",
+  title: "Vacatures",
+  alternates: { canonical: "/vacatures" },
   description: "Werken bij Lazka in Drunen: bouw, renovatie en elektrotechniek in één team.",
 };
 
