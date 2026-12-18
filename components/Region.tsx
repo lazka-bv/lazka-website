@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
  * Locatieserver, woonplaats centroids) projected onto the photo, which covers
  * the bounding box below in Web Mercator (PDOK luchtfoto, Actueel_ortho25).
  */
-const box = { west: 4.97, east: 5.6, south: 51.505, north: 51.815 };
+const box = { west: 4.66, east: 5.6, south: 51.485, north: 51.925 };
 
 const merc = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
 const project = (lon: number, lat: number) => ({
@@ -19,16 +19,17 @@ const project = (lon: number, lat: number) => ({
 type Side = "left" | "right" | "above" | "below";
 const towns: { name: string; lon: number; lat: number; side: Side }[] = [
   { name: "Heusden", lon: 5.1412, lat: 51.7356, side: "above" },
-  { name: "Waalwijk", lon: 5.0689, lat: 51.6943, side: "below" },
+  { name: "Waalwijk", lon: 5.0689, lat: 51.6943, side: "left" },
   { name: "'s-Hertogenbosch", lon: 5.2957, lat: 51.71, side: "right" },
   { name: "Vught", lon: 5.2795, lat: 51.6501, side: "right" },
   { name: "Tilburg", lon: 5.0453, lat: 51.5727, side: "right" },
   { name: "Boxtel", lon: 5.3083, lat: 51.584, side: "right" },
   { name: "Oss", lon: 5.5217, lat: 51.7649, side: "left" },
+  { name: "Breda", lon: 4.7556, lat: 51.5804, side: "right" },
 ];
 const home = { name: "Drunen", lon: 5.1348, lat: 51.6682 };
 
-const H = 100 / 1.2607; // the photo's height in the same units as its width (100)
+const H = 100 / 1.3239; // the photo's height in the same units as its width (100)
 
 /** The contact page's opening: the map with the town list beside it. Hovering a town lights its line. */
 export function Here({ children }: { children: React.ReactNode }) {
@@ -102,8 +103,8 @@ function Region({ active }: { active?: string | null }) {
       <img
         src="/images/regio-luchtfoto-beeldmateriaal.webp"
         alt=""
-        width={1600}
-        height={1269}
+        width={1800}
+        height={1360}
         className="region__photo"
         loading="lazy"
         decoding="async"

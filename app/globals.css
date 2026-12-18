@@ -1686,7 +1686,7 @@ dd {
 /* The region map: an aerial photo with lines from Drunen to each town. */
 .region {
   position: relative;
-  aspect-ratio: 1.2607;
+  aspect-ratio: 1.3239;
   overflow: hidden;
 }
 
