@@ -68,13 +68,23 @@ const zin = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const soorten = [
   { soort: "logo", titel: "Logo met tagline", tekst: "Het volledige logo, vanaf 260 pixels of 55 millimeter breed." },
   { soort: "woordmerk", titel: "Woordmerk", tekst: "Alleen het woord, voor kleine maten en smalle plekken. Vanaf 80 pixels of 18 millimeter breed." },
-  { soort: "icoon", titel: "Icoon", tekst: "Het dak op een vierkant: voor app-iconen, favicons en profielfoto's. Past ook in een ronde uitsnede." },
+  {
+    soort: "icoon",
+    titel: "Icoon",
+    tekst:
+      "Het dak op een vierkant, of de hele A uit het logo met de driehoek erin. Voor app-iconen en profielfoto's; past ook in een ronde uitsnede. Als favicon alleen het dak: de driehoek is pas vanaf 32 pixels te zien.",
+  },
   { soort: "dak", titel: "Dak", tekst: "Het koperen dak uit het logo, los: voor stempels, opsommingen en hoeken." },
 ];
-const kleurVolgorde = ["grafiet", "wit", "grafiet-mono", "wit-mono", "zwart", "koper"];
+const kleurVolgorde = ["grafiet", "wit", "grafiet-mono", "wit-mono", "zwart", "koper", "grafiet-driehoek", "koper-driehoek"];
 
 function logoNaam(l: LogoFile) {
-  if (l.soort === "icoon") return l.kleur === "koper" ? "Koper met grafiet" : "Grafiet met koper";
+  if (l.soort === "icoon")
+    return (
+      { grafiet: "Grafiet met koper", koper: "Koper met grafiet", "grafiet-driehoek": "Grafiet met driehoek", "koper-driehoek": "Koper met driehoek" }[
+        l.kleur
+      ] ?? l.kleur
+    );
   if (l.soort === "dak") return { grafiet: "Grafiet", wit: "Wit", zwart: "Zwart", koper: "Koper" }[l.kleur] ?? l.kleur;
   return (
     { grafiet: "Grafiet met koper", wit: "Wit met koper", "grafiet-mono": "Grafiet, één kleur", "wit-mono": "Wit, één kleur", zwart: "Zwart" }[

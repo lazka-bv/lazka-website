@@ -230,7 +230,7 @@ Body text is `grafiet`; `ink-2` only for secondary lines next to grafiet text.
 
 ### Logo
 
-Use only the files in `logos/`. The full logo (wordmark, copper rule, tagline) when it can be at least 260 px or 55 mm wide, otherwise the wordmark alone; the copper roof alone as an app icon, favicon or stamp. Clear space, sizes and what not to do: logos.
+Use only the files in `logos/`. The full logo (wordmark, copper rule, tagline) when it can be at least 260 px or 55 mm wide, otherwise the wordmark alone; the copper roof alone as an app icon, favicon or stamp, and the whole first A with its triangle as a profile picture. Clear space, sizes and what not to do: logos.
 
 ### Layout
 
