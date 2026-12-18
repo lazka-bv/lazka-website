@@ -34,7 +34,7 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <InView className="score" threshold={0.2}>
+        <InView className="score" threshold={0.2} data-impeccable-ignore="hard-offset-shadow">
           <div className="score__grid" aria-hidden="true">
             {Array.from({ length: 100 }, (_, i) => (
               <span key={i} className={i < 96 ? "on" : undefined} style={{ "--i": i } as React.CSSProperties} />
