@@ -25,3 +25,7 @@ Content in `lib/concept.ts`: services, the worst fears and the vacancies. Every 
 - Telefoonnummer in de kop vanaf 1100 px; merkiconen via `components/Icon.tsx` (CSS-mask, neemt de tekstkleur).
 - Dakje uit het logo als opsommingsteken; vacatures op home als lijst naar /vacatures#id.
 - FAQ: zachte tint bij open of hover, antwoord schuift open waar de browser dat kan; stappenlijn alleen vooruit.
+
+## Variant: regio bij binnenkomst (branch concept-mau-regio)
+
+Alleen ter vergelijking. De hero toont de luchtfoto van de regio met de lijnen vanuit Drunen (`Region` uit `components/Region.tsx`) in plaats van het huis in doorsnede. Verder gelijk aan concept-mau.

@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { House } from "@/components/House";
 import { InView } from "@/components/InView";
 import { JsonLd } from "@/components/JsonLd";
+import { Region } from "@/components/Region";
 import { Roof } from "@/components/Roof";
 import { Steps } from "@/components/Steps";
 import { faqs, services, vacatures } from "@/lib/concept";
@@ -45,7 +45,19 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <House />
+        <figure className="hero__region" data-impeccable-ignore="hard-offset-shadow">
+          <Region eager />
+          <figcaption>
+            <span>Vanuit Drunen actief in het hart van Brabant</span>
+            <span className="hero__credit">
+              Luchtfoto:{" "}
+              <a href="https://www.beeldmateriaal.nl/" rel="noopener" target="_blank">
+                Beeldmateriaal Nederland
+              </a>{" "}
+              (CC BY 4.0)
+            </span>
+          </figcaption>
+        </figure>
       </section>
 
       <ul className="trust" aria-label="Wat u van ons krijgt">

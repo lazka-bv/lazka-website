@@ -64,7 +64,7 @@ export function Here({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Region({ active }: { active?: string | null }) {
+export function Region({ active, eager = false }: { active?: string | null; eager?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
 
@@ -105,7 +105,8 @@ function Region({ active }: { active?: string | null }) {
         width={1600}
         height={1269}
         className="region__photo"
-        loading="lazy"
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : undefined}
         decoding="async"
       />
       <svg viewBox={`0 0 100 ${H}`} className="region__lines" aria-hidden="true" preserveAspectRatio="none">
