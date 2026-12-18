@@ -72,8 +72,15 @@ function logoGrond(l: LogoFile) {
 
 function fontNaam(f: string) {
   const naam = file(f).replace(".ttf", "");
-  if (naam.includes("[")) return naam.includes("Italic") ? "Archivo cursief, variabel" : "Archivo variabel";
+  if (naam.endsWith("-Variable")) return naam.includes("Italic") ? "Archivo cursief, variabel" : "Archivo variabel";
   return naam.replace("-", " ");
+}
+
+// Variable font first, then the fixed weights from light to heavy, italic last (rarely needed).
+function fontPlek(f: string) {
+  const naam = file(f);
+  if (naam.includes("Italic")) return 9;
+  return ["-Variable", "Regular", "SemiBold", "-Bold", "ExtraBold"].findIndex((k) => naam.includes(k));
 }
 
 const graphicVolgorde = ["werkwijze", "maatlijn", "muur", "raster", "regio", "dak-patroon", "voor-na", "bouwbord"];
@@ -282,7 +289,7 @@ export default function BrandPage() {
           <p className="bk-bestanden bk-bestanden--los">
             {fonts
               .filter((f) => f.endsWith(".ttf"))
-              .sort((a, b) => Number(a.includes("static/")) - Number(b.includes("static/")) || a.localeCompare(b))
+              .sort((a, b) => fontPlek(a) - fontPlek(b))
               .map((f) => (
                 <a key={f} href={href(f)} download>
                   {fontNaam(f)}

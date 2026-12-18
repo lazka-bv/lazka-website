@@ -65,8 +65,8 @@
   "familie": "Archivo",
   "licentie": "SIL Open Font License 1.1",
   "bestanden": [
-   "fonts/Archivo-Italic[wdth,wght].ttf",
-   "fonts/Archivo[wdth,wght].ttf",
+   "fonts/Archivo-Italic-Variable.ttf",
+   "fonts/Archivo-Variable.ttf",
    "fonts/OFL.txt",
    "fonts/static/Archivo-Bold.ttf",
    "fonts/static/Archivo-ExtraBold.ttf",
@@ -817,6 +817,6 @@
  "fotos": [],
  "zip": {
   "pad": "lazka-brand-kit.zip",
-  "bytes": 3437126
+  "bytes": 3437118
  }
 }
