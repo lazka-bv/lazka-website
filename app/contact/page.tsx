@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Foot } from "@/components/Foot";
-import { Top } from "@/components/Top";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -14,9 +12,7 @@ const route = "https://www.google.com/maps/dir/?api=1&destination=De+Bosschen+12
 
 export default function ContactPage() {
   return (
-    <>
-      <Top page="contact" />
-      <main id="inhoud">
+    <main id="inhoud">
         <section className="here" aria-labelledby="here-title">
           <figure className="here__photo">
             <Image
@@ -75,7 +71,7 @@ export default function ContactPage() {
           </ul>
           <div className="ways__opname">
             <p>Liever meteen een afspraak? De opname op locatie is gratis en vrijblijvend.</p>
-            <a href={opnameMail} className="ways__button">
+            <a href={opnameMail} className="button">
               Vraag een gratis opname aan
             </a>
           </div>
@@ -94,8 +90,6 @@ export default function ContactPage() {
             </div>
           </dl>
         </section>
-      </main>
-      <Foot />
-    </>
+    </main>
   );
 }

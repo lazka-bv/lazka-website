@@ -9,15 +9,13 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <>
-      <section className="page-head page-head--short">
-        <div className="wrap">
-          <h1 className="display">Privacy&shy;verklaring</h1>
-          <p className="lead">Laatst bijgewerkt op 18 december 2026.</p>
-        </div>
+    <main id="inhoud">
+      <section className="page-head">
+        <h1 className="page-head__title">Privacy&shy;verklaring</h1>
+        <p className="page-head__lead">Laatst bijgewerkt op 18 december 2026.</p>
       </section>
-      <section className="section section--tight">
-        <div className="wrap prose">
+      <section className="section">
+        <div className="prose">
         <p>
           Lazka B.V. ({site.street}, {site.postalCode} {site.city}) gaat zorgvuldig om met uw persoonsgegevens en houdt zich aan de Algemene
           Verordening Gegevensbescherming (AVG). Hieronder leest u welke gegevens wij verwerken en waarom.
@@ -40,6 +38,12 @@ export default function PrivacyPage() {
         <p>
           Aanvragen die niet tot een opdracht leiden, verwijderen wij uiterlijk twaalf maanden na het laatste contact. Gegevens van klanten bewaren
           wij zo lang als de wettelijke bewaarplicht vereist.
+        </p>
+
+        <h2>Sollicitaties</h2>
+        <p>
+          Solliciteert u bij ons, dan gebruiken wij uw gegevens alleen voor die sollicitatie. Wij verwijderen ze uiterlijk vier weken na afloop
+          van de procedure, of na een jaar als u ons toestemming geeft ze langer te bewaren.
         </p>
 
         <h2>Delen met derden</h2>
@@ -70,6 +74,6 @@ export default function PrivacyPage() {
         </p>
         </div>
       </section>
-    </>
+    </main>
   );
 }

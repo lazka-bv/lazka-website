@@ -10,7 +10,6 @@ export type Service = {
   body: string[];
   points: string[];
   pointsLabel: string;
-  word?: string;
 };
 
 /** Lazka's four services, from Kerim's own descriptions (2026-12-18). */
@@ -25,7 +24,6 @@ export const services: Service[] = [
     ],
     pointsLabel: "Wat u krijgt",
     points: ["Eén vast aanspreekpunt", "Uw wensen direct in het ontwerp", "Domotica en elektra vanaf de eerste tekening"],
-    word: "casco",
   },
   {
     id: "renovatie",
@@ -37,7 +35,6 @@ export const services: Service[] = [
     ],
     pointsLabel: "Voor wie",
     points: ["Particuliere woningen", "Bedrijfspanden", "Projectmatig onderhoud van woonwijken"],
-    word: "strippen",
   },
   {
     id: "domotica",
@@ -49,7 +46,6 @@ export const services: Service[] = [
     ],
     pointsLabel: "En de rest van de elektra",
     points: ["Groepenkasten vervangen en uitbreiden", "Laadpalen voor thuis en bedrijf", "Zonnepanelen en thuisbatterijen"],
-    word: "domotica",
   },
   {
     id: "service",
@@ -61,59 +57,34 @@ export const services: Service[] = [
     ],
     pointsLabel: "Wat u krijgt",
     points: ["Dagelijks onderhoud", "Eén pand of meerdere woningen", "Snel geholpen als er iets is"],
-    word: "oplevering",
   },
 ];
 
 /** The worst things people expect from a verbouwing, and what Lazka does instead. */
 export const worst = [
   { fear: "Niemand neemt op.", answer: "U hoort binnen één werkdag van ons." },
-  { fear: "De offerte laat weken op zich wachten.", answer: "U heeft hem binnen 5 werkdagen na de opname.", word: "opname" },
-  { fear: "Halverwege komen er kosten bij.", answer: "Meerwerk alleen na uw akkoord, op een vooraf afgesproken prijs.", word: "meerwerk" },
+  { fear: "De offerte laat weken op zich wachten.", answer: "U heeft hem binnen 5 werkdagen na de opname." },
+  { fear: "Halverwege komen er kosten bij.", answer: "Meerwerk alleen na uw akkoord, op een vooraf afgesproken prijs." },
   { fear: "Er valt iets tegen, en u hoort het als laatste.", answer: "Valt er iets tegen, dan hoort u het direct van ons." },
   { fear: "Drie bedrijven, drie planningen, niemand verantwoordelijk.", answer: "Bouw, renovatie en elektra in één team. U heeft één aanspreekpunt." },
   { fear: "Na de oplevering is iedereen weg.", answer: "Onze service- en onderhoudsafdeling blijft bereikbaar, ook na de oplevering." },
 ];
 
-/** Construction words, explained. General definitions; Lazka-specific lines only where Lazka already promises it. */
-export const words: Record<string, { term: string; text: string }> = {
-  aanbouw: { term: "Aanbouw", text: "Een nieuwe ruimte die tegen het huis wordt gebouwd, meestal op de begane grond." },
-  casco: { term: "Casco", text: "Het kale pand: constructie, gevel en dak, nog zonder afwerking en installaties." },
-  constructeur: { term: "Constructeur", text: "De specialist die berekent of een constructie sterk genoeg is, bijvoorbeeld als er een draagmuur uit gaat." },
-  domotica: {
-    term: "Domotica",
-    text: "Techniek die uw huis slim maakt, zoals verlichting of verwarming die vanzelf werkt of die u met een app bedient.",
+/**
+ * Open positions (Kerim, 2026-12-18: loodgieter and stukadoor). Hours and
+ * requirements stay out until a partner names them; add them as `hours` and
+ * `asks`.
+ */
+export type Vacature = { id: string; title: string; text: string; hours?: string; asks?: string[] };
+export const vacatures: Vacature[] = [
+  {
+    id: "loodgieter",
+    title: "Loodgieter",
+    text: "Je legt water- en afvoerleidingen aan en plaatst sanitair, in nieuwbouw en bij renovaties van woningen en bedrijfspanden. Je werkt samen met onze bouwers en elektriciens, dus je weet vooraf wanneer jij aan de beurt bent.",
   },
-  draagmuur: {
-    term: "Draagmuur",
-    text: "Een muur die een deel van het gebouw draagt. Eruit halen kan, maar alleen met een constructieve oplossing, zoals een stalen balk, berekend door een constructeur.",
+  {
+    id: "stukadoor",
+    title: "Stukadoor",
+    text: "Je zorgt voor strakke wanden en plafonds, in nieuwbouw en bij renovaties van woningen en bedrijfspanden. Jij maakt de laag af die de klant straks elke dag ziet.",
   },
-  groepenkast: {
-    term: "Groepenkast",
-    text: "De kast waar de stroom uw huis binnenkomt en over groepen wordt verdeeld, elk met een eigen beveiliging.",
-  },
-  meerwerk: {
-    term: "Meerwerk",
-    text: "Werk dat er tijdens het project bij komt en niet in de offerte stond. Bij Lazka alleen na uw akkoord, op een vooraf afgesproken prijs.",
-  },
-  minderwerk: { term: "Minderwerk", text: "Werk uit de offerte dat toch niet wordt uitgevoerd en dus niet wordt gerekend." },
-  omgevingsvergunning: {
-    term: "Omgevingsvergunning",
-    text: "De vergunning van de gemeente die voor sommige verbouwingen nodig is. Of dat voor uw plan geldt, ziet u in het Omgevingsloket.",
-  },
-  opbouw: { term: "Opbouw", text: "Een extra verdieping bovenop een bestaand deel van het huis, bijvoorbeeld op een aanbouw of garage." },
-  opname: { term: "Opname", text: "Ons bezoek op locatie: we bekijken de situatie en bespreken uw wensen. Bij Lazka gratis en vrijblijvend." },
-  oplevering: { term: "Oplevering", text: "Het moment waarop het werk klaar is, gecontroleerd en aan u overgedragen." },
-  stelpost: {
-    term: "Stelpost",
-    text: "Een bedrag in de offerte voor iets dat nog niet vastligt, zoals tegels die u nog uitkiest. Achteraf wordt het verrekend met wat het echt kost.",
-  },
-  strippen: { term: "Strippen", text: "Een ruimte terugbrengen tot de kale constructie, door afwerking en oude installaties weg te halen." },
-  thuisbatterij: { term: "Thuisbatterij", text: "Een batterij in huis die stroom opslaat, bijvoorbeeld van uw zonnepanelen, om die later zelf te gebruiken." },
-  transformatie: { term: "Transformatie", text: "Een pand een nieuwe functie geven, bijvoorbeeld van winkel naar woonruimte." },
-  uitbouw: { term: "Uitbouw", text: "Een vergroting van een bestaande ruimte, zoals de woonkamer die een paar meter de tuin in gaat." },
-};
-
-export const wordList = Object.entries(words)
-  .map(([id, w]) => ({ id, ...w }))
-  .sort((a, b) => a.term.localeCompare(b.term, "nl"));
+];
