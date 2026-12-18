@@ -19,7 +19,7 @@ export default function ContactPage() {
           Vanuit Drunen actief in het hart van Brabant
         </h1>
         <p className="here__lead">
-          Ons kantoor staat aan De Bosschen in Drunen. Van daaruit bouwen en verbouwen we in de hele regio, tot in Tilburg, Boxtel en Oss.
+          Ons kantoor staat aan De Bosschen in Drunen. Van daaruit bouwen en verbouwen we in de hele regio, tot in Breda, Tilburg, Boxtel en Oss.
         </p>
       </Here>
 

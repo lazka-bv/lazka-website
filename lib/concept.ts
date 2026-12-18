@@ -105,7 +105,7 @@ export const faqs = [
   },
   {
     q: "In welke regio werken jullie?",
-    a: "Vanuit ons kantoor in Drunen werken we in Drunen, Heusden, Waalwijk, 's-Hertogenbosch, Vught, Tilburg, Boxtel en Oss. Ligt uw project verder weg? Neem gerust contact op, dan kijken we wat er kan.",
+    a: "Vanuit ons kantoor in Drunen werken we in Drunen, Heusden, Waalwijk, 's-Hertogenbosch, Vught, Tilburg, Breda, Boxtel en Oss. Ligt uw project verder weg? Neem gerust contact op, dan kijken we wat er kan.",
   },
 ];
 
