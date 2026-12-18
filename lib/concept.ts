@@ -71,7 +71,7 @@ export const worst = [
 ];
 
 /**
- * Open positions (Kerim, 2026-12-18: allround loodgieter / installatiemonteur and stukadoor). Hours and
+ * Open positions (Kerim, 2026-12-18: allround loodgieter / installatiemonteur, stukadoor, tegelzetter and metselaar). Hours and
  * requirements stay out until a partner names them; add them as `hours` and
  * `asks`.
  */
@@ -86,5 +86,15 @@ export const vacatures: Vacature[] = [
     id: "stukadoor",
     title: "Stukadoor",
     text: "Je zorgt voor strakke wanden en plafonds, in nieuwbouw en bij renovaties van woningen en bedrijfspanden. Jij maakt de laag af die de klant straks elke dag ziet.",
+  },
+  {
+    id: "tegelzetter",
+    title: "Tegelzetter",
+    text: "Je tegelt badkamers, keukens, toiletten en vloeren, in nieuwbouw en bij renovaties. Netjes en waterdicht, want jouw werk ziet de klant elke dag.",
+  },
+  {
+    id: "metselaar",
+    title: "Metselaar",
+    text: "Je metselt gevels, binnenmuren en aanbouwen, in nieuwbouw en bij renovaties van woningen en bedrijfspanden. Je werkt samen met onze timmerlieden en installateurs op één planning.",
   },
 ];

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Here } from "@/components/Region";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -13,31 +13,14 @@ const route = "https://www.google.com/maps/dir/?api=1&destination=De+Bosschen+12
 export default function ContactPage() {
   return (
     <main id="inhoud">
-        <section className="here" aria-labelledby="here-title">
-          <figure className="here__photo">
-            <Image
-              src="/images/drunen-luchtfoto-airpro-waalwijk.webp"
-              alt="Drunen vanuit de lucht: daken, straten en de kerk, met de polder op de achtergrond"
-              width={1200}
-              height={1200}
-              sizes="(min-width: 900px) 55vw, 100vw"
-              priority
-            />
-            <figcaption>
-              Luchtfoto: <a href="https://airpro-waalwijk.weebly.com/" rel="noopener" target="_blank">Airpro Waalwijk</a> (
-              <a href="https://www.youtube.com/channel/UClzPacf4oTt-raOlXoNp6mQ" rel="noopener" target="_blank">
-                YouTube
-              </a>
-              )
-            </figcaption>
-          </figure>
-          <div className="here__text">
-            <h1 id="here-title" className="here__title">
-              Hier bouwen we.
-            </h1>
-            <p className="here__lead">Vanuit Drunen, voor Drunen, Waalwijk, &apos;s-Hertogenbosch en de dorpen ertussen.</p>
-          </div>
-        </section>
+      <Here>
+        <h1 id="here-title" className="here__title">
+          Vanuit Drunen actief in het hart van Brabant
+        </h1>
+        <p className="here__lead">
+          Ons kantoor staat aan De Bosschen in Drunen. Van daaruit bouwen en verbouwen we in de hele regio, tot in Tilburg, Boxtel en Oss.
+        </p>
+      </Here>
 
         <section className="ways" aria-label="Contact">
           <ul className="ways__list">

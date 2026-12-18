@@ -155,7 +155,7 @@ export default function Home() {
           <div>
             <p>
               Bouw, renovatie en elektra in één team. Bij ons zie je het hele project, van de eerste opname tot de oplevering, en werk je samen
-              met de andere vakken in plaats van na ze. Nu zoeken we een allround loodgieter of installatiemonteur en een stukadoor.
+              met de andere vakken in plaats van na ze. Nu zoeken we een installatiemonteur, een stukadoor, een tegelzetter en een metselaar.
             </p>
             <Link href="/vacatures" className="button">
               Bekijk vacatures

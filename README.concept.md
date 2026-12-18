@@ -12,6 +12,6 @@ A design concept for lazka.nl, on branch `concept-mau`. Not for production; the 
 | Incomplete Manifesto 17, the blank point | The last row is empty: tell us your own worry |
 | Incomplete Manifesto 9 "Begin anywhere" | Begin waar u wilt: phone, mail or opname |
 
-Pages: `/`, `/contact` (aerial photo of Drunen by Airpro Waalwijk, used with the maker's permission and credited on the page), `/vacatures` (allround loodgieter / installatiemonteur and stukadoor, plus an open application), `/privacy`.
+Pages: `/`, `/contact` ("Vanuit Drunen actief in het hart van Brabant": the eight towns on an aerial photo of the region from Beeldmateriaal Nederland via PDOK, CC BY 4.0 and credited on the page, with lines drawn from Drunen in code; positions from PDOK Locatieserver), `/vacatures` (allround loodgieter / installatiemonteur, stukadoor, tegelzetter and metselaar, plus an open application), `/privacy`.
 
 Content in `lib/concept.ts`: services, the worst fears and the vacancies. Every promise in it is one Lazka makes. Animations respect reduced motion and leave the content readable without JavaScript.
