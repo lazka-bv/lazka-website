@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 import { site } from "@/lib/site";
 
@@ -40,6 +41,10 @@ export function Top() {
               {label}
             </Link>
           ))}
+          <a href={site.phoneHref} className="top__phone">
+            <Icon name="telefoon" size={18} />
+            {site.phoneDisplay}
+          </a>
           <Link href="/contact" className="top__contact" aria-current={current("/contact")} onClick={() => setOpen(false)}>
             Contact
           </Link>

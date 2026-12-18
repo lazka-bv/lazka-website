@@ -44,7 +44,7 @@ export default function VacaturesPage() {
           </div>
           <ul className="vacatures">
             {vacatures.map((v) => (
-              <li key={v.id} className="vacature">
+              <li key={v.id} id={v.id} className="vacature">
                 <h3>{v.title}</h3>
                 {v.hours && <p className="vacature__hours">{v.hours}</p>}
                 <p>{v.text}</p>

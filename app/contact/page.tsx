@@ -52,7 +52,7 @@ export default function ContactPage() {
               </p>
             </li>
           </ul>
-          <div className="ways__opname">
+          <div className="ways__opname" id="opname">
             <p>Liever meteen een afspraak? De opname op locatie is gratis en vrijblijvend.</p>
             <a href={opnameMail} className="button">
               Vraag een gratis opname aan

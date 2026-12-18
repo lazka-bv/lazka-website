@@ -5,7 +5,8 @@ import { steps } from "@/lib/concept";
 
 /**
  * The four steps of a job on one line. The line fills as the visitor scrolls
- * past, step by step; with reduced motion it is shown full.
+ * past, step by step, and stays filled once drawn; with reduced motion it is
+ * shown full.
  */
 export function Steps() {
   const ref = useRef<HTMLOListElement>(null);
@@ -26,7 +27,9 @@ export function Steps() {
       const vh = window.innerHeight;
       const start = vh * 0.85;
       const end = vh * 0.45 - r.height;
-      setP(Math.min(1, Math.max(0, (start - r.top) / (start - end))));
+      const v = Math.min(1, Math.max(0, (start - r.top) / (start - end)));
+      // Forward only: a drawing that is built stays built (Brand Look, motion).
+      setP((prev) => Math.max(prev, v));
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);

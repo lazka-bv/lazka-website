@@ -15,3 +15,13 @@ Kerim dropped "Achter de muur" (the wall), "Wat kan er misgaan?" (too gloomy) an
 Pages: `/`, `/contact` ("Vanuit Drunen actief in het hart van Brabant": the eight towns on an aerial photo of the region from Beeldmateriaal Nederland via PDOK, CC BY 4.0 and credited on the page, with lines drawn from Drunen in code; positions from PDOK Locatieserver), `/vacatures` (allround loodgieter / installatiemonteur, stukadoor, tegelzetter and metselaar, plus an open application), `/privacy`.
 
 Content in `lib/concept.ts`: services, the worst fears and the vacancies. Every promise in it is one Lazka makes. Animations respect reduced motion and leave the content readable without JavaScript.
+
+## Impeccable, ronde 2 (2026-12-18)
+
+- Typeschaal als tokens in `app/globals.css` (`--t-display` t/m `--t-small`); alle koppen en leads gebruiken ze.
+- Hero: "Bouwtekening wordt huis" (`components/House.tsx`): een doorsnede tekent zichzelf; constructie, installatie en elektra en afwerking vullen zich bij scrollen of vanzelf. Alleen vooruit; met reduced motion of zonder JavaScript direct af.
+- 96% binnen planning staat nu bij "Zo werken we".
+- Hero-knoppen: "Vraag een gratis opname aan" (naar /contact#opname) en "Bel 0416 234 253". Het menu houdt "Contact".
+- Telefoonnummer in de kop vanaf 1100 px; merkiconen via `components/Icon.tsx` (CSS-mask, neemt de tekstkleur).
+- Dakje uit het logo als opsommingsteken; vacatures op home als lijst naar /vacatures#id.
+- FAQ: zachte tint bij open of hover, antwoord schuift open waar de browser dat kan; stappenlijn alleen vooruit.

@@ -16,6 +16,17 @@
   --gutter: clamp(20px, 4vw, 48px);
   --pad: max(var(--gutter), calc((100% - 1240px) / 2));
   --sans: var(--font-grotesk), "Helvetica Neue", Arial, sans-serif;
+
+  /* Type scale (Brand Look): one step per role, fluid between 360 and 1440 px. */
+  --t-display: clamp(2.5rem, 1.5rem + 3.5vw, 4.625rem);
+  --t-h1: clamp(2.25rem, 1.4rem + 3.2vw, 4.25rem);
+  --t-h2: clamp(2.125rem, 1.45rem + 2.6vw, 3.75rem);
+  --t-h3: clamp(1.625rem, 1.3rem + 1.2vw, 2.375rem);
+  --t-h4: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --t-lead: clamp(1.125rem, 1.03rem + 0.4vw, 1.375rem);
+  --t-body: 1.0625rem;
+  --t-label: 0.9375rem;
+  --t-small: 0.8125rem;
 }
 
 *,
@@ -40,7 +51,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 1.0625rem;
+  font-size: var(--t-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -84,6 +95,10 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
+a[href^="tel:"] {
+  white-space: nowrap;
+}
+
 :focus-visible {
   outline: 3px solid var(--copper);
   outline-offset: 3px;
@@ -110,6 +125,17 @@ p,
 li,
 dd {
   text-wrap: pretty;
+}
+
+/* Brand icons (24 px grid, stroke 1.7) as a mask, so they take the text colour. */
+.icon {
+  display: inline-block;
+  flex: none;
+  width: var(--size, 20px);
+  height: var(--size, 20px);
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
 }
 
 .sr-only {
@@ -164,6 +190,7 @@ dd {
   border: 1.5px solid var(--ink);
   background: var(--ink);
   color: var(--paper);
+  gap: 0.55rem;
   font-weight: 650;
   line-height: 1.2;
   text-decoration: none;
@@ -237,7 +264,7 @@ dd {
   display: flex;
   align-items: center;
   gap: 2rem;
-  font-size: 0.9375rem;
+  font-size: var(--t-label);
   font-weight: 550;
 }
 
@@ -252,6 +279,23 @@ dd {
   text-decoration-color: var(--copper);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.5em;
+}
+
+.top__phone {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.top__phone .icon {
+  color: var(--copper);
+}
+
+@media (min-width: 1100px) {
+  .top__phone {
+    display: inline-flex;
+  }
 }
 
 .top__contact {
@@ -278,7 +322,7 @@ dd {
   background: none;
   color: inherit;
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: var(--t-label);
   font-weight: 600;
   cursor: pointer;
 }
@@ -370,7 +414,7 @@ dd {
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   gap: 2.5rem clamp(32px, 5vw, 80px);
   align-items: center;
   padding: clamp(48px, 7vw, 104px) var(--pad);
@@ -378,17 +422,17 @@ dd {
 }
 
 .hero__title {
-  max-width: 15em;
-  font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4.25rem);
+  max-width: 14em;
+  font-size: var(--t-display);
   font-weight: 800;
-  line-height: 1.02;
+  line-height: 0.98;
   letter-spacing: -0.025em;
 }
 
 .hero__lead {
   max-width: 34em;
-  margin-top: 1.5rem;
-  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  margin-top: 1.75rem;
+  font-size: var(--t-lead);
   line-height: 1.55;
 }
 
@@ -399,11 +443,20 @@ dd {
   margin-top: 2rem;
 }
 
+/* 96% binnen planning: measured proof, next to how we work. */
 .score {
-  padding: clamp(24px, 3vw, 36px);
+  display: grid;
+  grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  align-items: end;
+  max-width: 540px;
+  padding: 22px;
   background: var(--ink);
   color: var(--paper);
-  box-shadow: 14px 14px 0 rgb(26 28 30 / 0.22);
+}
+
+.score__grid {
+  grid-row: span 2;
 }
 
 .score__grid {
@@ -423,7 +476,6 @@ dd {
 }
 
 .score__number {
-  margin-top: 1.25rem;
   font-size: clamp(2.5rem, 1.8rem + 2vw, 3.5rem);
   font-weight: 800;
   line-height: 1;
@@ -431,7 +483,9 @@ dd {
 }
 
 .score__number span {
-  font-size: 1.0625rem;
+  display: block;
+  margin-top: 0.25rem;
+  font-size: var(--t-body);
   font-weight: 600;
   letter-spacing: 0;
 }
@@ -439,7 +493,7 @@ dd {
 .score__text {
   margin-top: 0.5rem;
   color: #c9c9c9;
-  font-size: 0.9375rem;
+  font-size: var(--t-label);
   line-height: 1.5;
 }
 
@@ -462,25 +516,163 @@ dd {
   .hero {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+@media (max-width: 480px) {
   .score {
-    display: grid;
-    grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
-    gap: 0.25rem 1.25rem;
-    align-items: end;
-    max-width: 520px;
-    padding: 20px;
+    grid-template-columns: minmax(0, 112px) minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    padding: 18px;
   }
   .score__grid {
-    grid-row: span 2;
     gap: 3px;
   }
-  .score__number {
-    margin-top: 0;
-    font-size: 2.5rem;
+}
+
+/* ---------- The house that builds itself (hero) ---------- */
+
+.house {
+  padding: clamp(16px, 2.2vw, 28px) clamp(16px, 2.2vw, 28px) clamp(14px, 1.8vw, 22px);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 14px 14px 0 rgb(26 28 30 / 0.22);
+}
+
+.house svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.house__c > * {
+  fill: var(--paper);
+  fill-opacity: var(--p1, 1);
+  stroke: var(--paper);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.house__c > path {
+  fill: none;
+}
+
+.house__c > .house__found {
+  fill: url(#house-hatch);
+}
+
+.house__i > * {
+  fill: none;
+  stroke: var(--copper);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.house__i > polygon,
+.house__i > .house__box {
+  fill: var(--copper);
+  fill-opacity: var(--p2, 1);
+}
+
+.house__a {
+  fill: none;
+  stroke: #9a9da1;
+  stroke-width: 1.25;
+  opacity: var(--p3, 1);
+}
+
+.house__room {
+  fill: rgb(255 255 255 / 0.07);
+  stroke: none;
+}
+
+.house__tiles {
+  stroke: #6b6f74;
+}
+
+.house__window rect {
+  fill: var(--ink);
+  stroke: var(--paper);
+}
+
+.house__window path {
+  stroke: var(--paper);
+}
+
+.house__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+  font-size: var(--t-label);
+  font-weight: 600;
+}
+
+.house__legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.45;
+  transition: opacity 0.4s ease;
+}
+
+.house__legend li.is-on {
+  opacity: 1;
+}
+
+.house__legend li::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--paper);
+  background: var(--paper);
+}
+
+.house__legend li:nth-child(2)::before {
+  height: 3px;
+  border: 0;
+  background: var(--copper);
+}
+
+.house__legend li:nth-child(3)::before {
+  border-color: #9a9da1;
+  background: rgb(255 255 255 / 0.12);
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .house {
+    --p1: 0;
+    --p2: 0;
+    --p3: 0;
   }
-  .score__number span {
-    display: block;
-    margin-top: 0.25rem;
+  .house__c > * {
+    stroke-dasharray: 1;
+    animation: house-draw 1.6s linear both;
+    animation-delay: calc(var(--d, 0) * 0.22s + 0.2s);
+    transition: fill-opacity 0.35s linear;
+  }
+  .house__i > * {
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--p2));
+    transition:
+      stroke-dashoffset 0.35s linear,
+      fill-opacity 0.35s linear;
+  }
+  .house__a {
+    transition: opacity 0.35s linear;
+  }
+}
+
+@keyframes house-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
@@ -488,9 +680,9 @@ dd {
 
 .trust {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem var(--gutter);
-  padding: 1.25rem var(--pad);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem var(--gutter);
+  padding: 1.5rem var(--pad);
   background: var(--ink);
   color: var(--paper);
   font-weight: 600;
@@ -502,15 +694,21 @@ dd {
   gap: 0.75rem;
 }
 
-.trust li::before {
-  content: "";
-  flex: none;
-  width: 10px;
-  height: 10px;
-  background: var(--copper);
+.trust li {
+  line-height: 1.3;
 }
 
-@media (max-width: 720px) {
+.trust .icon {
+  color: var(--copper);
+}
+
+@media (max-width: 1023px) {
+  .trust {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
   .trust {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -539,15 +737,22 @@ dd {
 }
 
 .section__title {
-  font-size: clamp(2rem, 1.4rem + 2.1vw, 3.25rem);
+  font-size: var(--t-h2);
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1;
   letter-spacing: -0.025em;
 }
 
-.section__head > p {
+.section__head > p,
+.section__lead {
   max-width: 30em;
   color: var(--ink-2);
+  font-size: var(--t-lead);
+  line-height: 1.5;
+}
+
+.section__lead {
+  margin-top: 1.25rem;
 }
 
 .section--copper .section__head > p {
@@ -580,31 +785,31 @@ dd {
 }
 
 .service__name {
-  font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.375rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  font-size: var(--t-h3);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
 
-.service__name::before {
-  content: "";
-  display: block;
-  width: 40px;
-  height: 4px;
-  margin-bottom: 1.1rem;
-  background: var(--copper);
+.service__icon {
+  color: var(--copper-ink);
 }
 
 .service__lead {
-  margin: 0.6rem 0 0.9rem;
-  font-size: 1.1875rem;
+  max-width: 26em;
+  margin: 0.75rem 0 1rem;
+  font-size: var(--t-lead);
   font-weight: 650;
   line-height: 1.35;
 }
 
 .service > p:not(.service__lead) {
   max-width: 36em;
-  color: var(--ink-2);
+  color: var(--ink);
 }
 
 .service > p + p:not(.service__lead) {
@@ -612,8 +817,9 @@ dd {
 }
 
 .service__label {
-  margin: 1.5rem 0 0.25rem;
-  font-size: 0.9375rem;
+  margin: 1.75rem 0 0.35rem;
+  color: var(--copper-ink);
+  font-size: var(--t-label);
   font-weight: 700;
 }
 
@@ -625,13 +831,16 @@ dd {
   font-weight: 550;
 }
 
+/* The logo's roof as list bullet (Brand Look, graphic language). */
 .service__points li::before {
   content: "";
   flex: none;
-  width: 6px;
-  height: 6px;
-  margin-top: 0.62em;
+  width: 14px;
+  height: 10px;
+  margin-top: 0.45em;
   background: var(--copper);
+  -webkit-mask: url(/brand/logos/svg/lazka-dak-koper.svg) center / contain no-repeat;
+  mask: url(/brand/logos/svg/lazka-dak-koper.svg) center / contain no-repeat;
 }
 
 @media (max-width: 760px) {
@@ -696,7 +905,7 @@ dd {
 }
 
 .step__title {
-  font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem);
+  font-size: var(--t-h4);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.015em;
@@ -751,6 +960,15 @@ dd {
 .faq__head p {
   max-width: 22em;
   margin-top: 1rem;
+  font-size: var(--t-lead);
+  line-height: 1.5;
+}
+
+@media (min-width: 861px) {
+  .faq__head {
+    position: sticky;
+    top: 112px;
+  }
 }
 
 .faq__head a {
@@ -770,13 +988,24 @@ dd {
   justify-content: space-between;
   align-items: baseline;
   gap: 1.5rem;
-  padding: 1.1rem 0;
-  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  padding: 1.2rem 0.75rem;
+  font-size: var(--t-lead);
   font-weight: 700;
   line-height: 1.35;
   cursor: pointer;
   list-style: none;
 }
+
+.faq__item {
+  transition: background-color 0.25s ease;
+}
+
+/* Open or hovered: a light tint on the copper, so you see where you are. */
+.faq__item:hover,
+.faq__item[open] {
+  background: rgb(255 255 255 / 0.16);
+}
+
 
 .faq__item summary::-webkit-details-marker {
   display: none;
@@ -797,7 +1026,29 @@ dd {
 
 .faq__item p {
   max-width: 40em;
-  padding-bottom: 1.25rem;
+  padding: 0 0.75rem 1.4rem;
+}
+
+/* The answer slides open where the browser can animate details. */
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    .faq__item {
+      interpolate-size: allow-keywords;
+    }
+    .faq__item::details-content {
+      height: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        height 0.3s ease,
+        opacity 0.3s ease,
+        content-visibility 0.3s allow-discrete;
+    }
+    .faq__item[open]::details-content {
+      height: auto;
+      opacity: 1;
+    }
+  }
 }
 
 @media (max-width: 860px) {
@@ -827,12 +1078,12 @@ dd {
 
 .project__meta {
   color: var(--copper);
-  font-size: 0.9375rem;
+  font-size: var(--t-label);
   font-weight: 650;
 }
 
 .project__title {
-  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+  font-size: var(--t-h2);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.025em;
@@ -864,7 +1115,7 @@ dd {
   bottom: 0;
   padding: 0.4rem 0.75rem;
   background: var(--ink);
-  font-size: 0.8125rem;
+  font-size: var(--t-small);
 }
 
 @media (max-width: 860px) {
@@ -890,9 +1141,54 @@ dd {
 }
 
 .jobs__inner p {
-  max-width: 30em;
-  margin-bottom: 1.5rem;
-  color: var(--ink-2);
+  max-width: 32em;
+  font-size: var(--t-lead);
+  line-height: 1.5;
+}
+
+.jobs__label {
+  margin: 1.75rem 0 0.5rem;
+  color: var(--copper-ink);
+  font-size: var(--t-label);
+  font-weight: 700;
+}
+
+.jobs__list {
+  margin-bottom: 1.75rem;
+  border-top: 1px solid var(--ink);
+}
+
+.jobs__list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--ink);
+  font-size: var(--t-h4);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.jobs__list a .icon {
+  color: var(--copper-ink);
+  transition: transform 0.2s ease;
+}
+
+.jobs__list a:hover {
+  background: var(--paper-2);
+  box-shadow:
+    -0.75rem 0 0 var(--paper-2),
+    0.75rem 0 0 var(--paper-2);
+}
+
+.jobs__list a:hover .icon {
+  transform: translateX(4px);
 }
 
 @media (max-width: 820px) {
@@ -916,7 +1212,7 @@ dd {
 }
 
 .begin__title {
-  font-size: clamp(2.25rem, 1.4rem + 3vw, 4rem);
+  font-size: var(--t-h1);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -926,6 +1222,8 @@ dd {
   max-width: 32em;
   margin-top: 1rem;
   color: var(--ink-2);
+  font-size: var(--t-lead);
+  line-height: 1.5;
 }
 
 .begin__roof {
@@ -973,7 +1271,7 @@ dd {
   min-height: 100%;
   padding: 1.25rem 1.5rem 1.4rem;
   background: var(--paper);
-  font-size: clamp(1.125rem, 0.95rem + 0.6vw, 1.5rem);
+  font-size: var(--t-h4);
   font-weight: 750;
   line-height: 1.15;
   letter-spacing: -0.015em;
@@ -982,9 +1280,23 @@ dd {
   transition: background-color 0.15s ease;
 }
 
+.begin__ways a .icon {
+  margin-bottom: 0.75rem;
+  color: var(--copper-ink);
+}
+
+.begin__ways a:hover .icon,
+.begin__ways li:last-child a .icon {
+  color: var(--ink);
+}
+
+.begin__ways li:last-child a:hover .icon {
+  color: var(--copper);
+}
+
 .begin__ways a span {
   color: var(--ink-2);
-  font-size: 0.9375rem;
+  font-size: var(--t-label);
   font-weight: 500;
   letter-spacing: 0;
 }
@@ -1034,7 +1346,7 @@ dd {
   padding: clamp(48px, 6vw, 80px) var(--pad) 2rem;
   background: var(--ink);
   color: var(--paper);
-  font-size: 0.9375rem;
+  font-size: var(--t-label);
 }
 
 .foot__grid {
@@ -1051,7 +1363,7 @@ dd {
 
 .foot h2 {
   margin-bottom: 0.75rem;
-  font-size: 0.9375rem;
+  font-size: var(--t-label);
   font-weight: 700;
 }
 
@@ -1114,7 +1426,7 @@ dd {
 
 .page-head__title {
   max-width: 16em;
-  font-size: clamp(2.25rem, 1.4rem + 3vw, 4rem);
+  font-size: var(--t-h1);
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.025em;
@@ -1123,7 +1435,7 @@ dd {
 .page-head__lead {
   max-width: 34em;
   margin-top: 1.25rem;
-  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  font-size: var(--t-lead);
 }
 
 .prose {
@@ -1132,7 +1444,7 @@ dd {
 
 .prose h2 {
   margin: 2rem 0 0.5rem;
-  font-size: 1.375rem;
+  font-size: var(--t-h4);
 }
 
 .lost {
@@ -1159,7 +1471,7 @@ dd {
 }
 
 .vakken h3 {
-  font-size: 1.375rem;
+  font-size: var(--t-h4);
   font-weight: 800;
   line-height: 1.15;
 }
@@ -1199,7 +1511,7 @@ dd {
 }
 
 .vacature h3 {
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-size: var(--t-h3);
   font-weight: 800;
   line-height: 1.1;
 }
@@ -1228,8 +1540,42 @@ dd {
 }
 
 .vacature ul li {
+  display: flex;
+  gap: 0.6rem;
   padding-block: 0.4rem;
   border-top: 1px solid var(--line);
+}
+
+.vacature ul li::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 10px;
+  margin-top: 0.45em;
+  background: var(--copper);
+  -webkit-mask: url(/brand/logos/svg/lazka-dak-koper.svg) center / contain no-repeat;
+  mask: url(/brand/logos/svg/lazka-dak-koper.svg) center / contain no-repeat;
+}
+
+/* Arriving from the homepage on one vacancy: it lights up once. */
+.vacature {
+  scroll-margin-top: 104px;
+}
+
+.vacature:target {
+  background: var(--paper-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vacature:target {
+    animation: target-in 1.6s ease-out;
+  }
+}
+
+@keyframes target-in {
+  from {
+    background: rgb(181 135 104 / 0.35);
+  }
 }
 
 .apply {
@@ -1252,7 +1598,7 @@ dd {
   margin-top: 2.5rem;
   padding-top: 1rem;
   border-top: 1px solid var(--ink);
-  font-size: 0.9375rem;
+  font-size: var(--t-label);
 }
 
 /* ---------- Contact ---------- */
@@ -1287,7 +1633,7 @@ dd {
 }
 
 .here__title {
-  font-size: clamp(2rem, 1.3rem + 2.4vw, 3.5rem);
+  font-size: var(--t-h1);
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.025em;
@@ -1297,7 +1643,7 @@ dd {
 
 .here__lead {
   max-width: 26em;
-  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  font-size: var(--t-lead);
   line-height: 1.5;
 }
 
@@ -1311,7 +1657,7 @@ dd {
 .here__towns li {
   padding: 0.35rem 0.75rem;
   border: 1px solid var(--ink);
-  font-size: 0.9375rem;
+  font-size: var(--t-label);
   font-weight: 600;
   cursor: default;
   transition:
@@ -1531,7 +1877,7 @@ dd {
 }
 
 .ways__big {
-  font-size: clamp(1.375rem, 1rem + 1vw, 1.875rem);
+  font-size: var(--t-h4);
   font-weight: 800;
   font-style: normal;
   line-height: 1.1;
@@ -1547,7 +1893,7 @@ a.ways__big:hover {
 .ways__list p {
   margin-top: auto;
   color: var(--ink-2);
-  font-size: 0.9375rem;
+  font-size: var(--t-label);
 }
 
 .ways__list p a {
@@ -1568,7 +1914,7 @@ a.ways__big:hover {
 
 .ways__opname p {
   max-width: 28em;
-  font-size: 1.1875rem;
+  font-size: var(--t-lead);
   font-weight: 600;
   line-height: 1.35;
 }
@@ -1578,7 +1924,7 @@ a.ways__big:hover {
   flex-wrap: wrap;
   gap: 0.75rem 2.5rem;
   margin-top: clamp(32px, 4vw, 56px);
-  font-size: 0.9375rem;
+  font-size: var(--t-label);
 }
 
 .ways__facts dt {
@@ -1598,5 +1944,16 @@ a.ways__big:hover {
     padding-left: 0;
     border-left: 0;
     border-top: 1px solid var(--ink);
+  }
+}
+
+.section__head > .score {
+  justify-self: end;
+  width: 100%;
+}
+
+@media (max-width: 820px) {
+  .section__head > .score {
+    justify-self: start;
   }
 }
