@@ -1,31 +1,20 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Def } from "@/components/Def";
-import { Logo } from "@/components/Logo";
+import { Foot } from "@/components/Foot";
+import { Top } from "@/components/Top";
 import { Wall } from "@/components/Wall";
-import { scales, wordList, worst } from "@/lib/concept";
+import { services, wordList, worst } from "@/lib/concept";
 import { site } from "@/lib/site";
 
 const opnameMail = `mailto:${site.email}?subject=${encodeURIComponent("Aanvraag gratis opname")}&body=${encodeURIComponent(
-  "Hoe groot is mijn plan (S, M, L of XL)?\n\nWat ik wil:\n\nPlaats:\n\nNaam:\nTelefoon:\n",
+  "Waar gaat het om (nieuwbouw, renovatie, domotica, service en onderhoud)?\n\nWat ik wil:\n\nPlaats:\n\nNaam:\nTelefoon:\n",
 )}`;
 
 export default function Concept() {
   return (
     <>
-      <header className="top">
-        <a href="#" className="top__logo" aria-label="Lazka, naar boven">
-          <Logo width={132} ink="currentColor" tagline={false} />
-        </a>
-        <nav aria-label="Hoofdstukken" className="top__nav">
-          <a href="#schaal">S M L XL</a>
-          <a href="#muur">Achter de muur</a>
-          <a href="#ergste">Wat kan misgaan</a>
-          <a href="#woorden">Woorden</a>
-          <a href="#begin" className="top__begin">
-            Begin
-          </a>
-        </nav>
-      </header>
+      <Top />
 
       <main id="inhoud">
         <section className="open" aria-labelledby="open-title">
@@ -45,39 +34,33 @@ export default function Concept() {
           </div>
         </section>
 
-        <section className="chapter" id="schaal" aria-labelledby="schaal-title">
+        <section className="chapter" id="diensten" aria-labelledby="diensten-title">
           <div className="chapter__head">
-            <h2 id="schaal-title" className="chapter__title">
-              Hoe groot is uw plan?
+            <h2 id="diensten-title" className="chapter__title">
+              Wat we doen
             </h2>
-            <p>We ordenen ons werk niet op vakgebied, maar op grootte. U denkt immers in een badkamer, niet in elektra en tegelwerk.</p>
+            <p>Vier diensten, één team. Wat u ook laat bouwen of verbouwen, u heeft één aanspreekpunt en dezelfde afspraken.</p>
           </div>
-          <ol className="scales">
-            {scales.map((s) => (
-              <li key={s.size} className={`scale scale--${s.size.toLowerCase()}`}>
-                <p className="scale__size" aria-hidden="true">
-                  {s.size}
-                </p>
-                <div className="scale__body">
-                  <h3>
-                    <span className="sr-only">{s.size}: </span>
-                    {s.name}
-                  </h3>
-                  <ul className="scale__examples">
-                    {s.examples.map((e) => (
-                      <li key={e}>{e}</li>
+          <ul className="services">
+            {services.map((s) => (
+              <li key={s.id} id={s.id} className="service">
+                <h3 className="service__name">{s.name}</h3>
+                <div className="service__body">
+                  <p className="service__lead">{s.lead}</p>
+                  {s.body.map((t) => (
+                    <p key={t}>{t}</p>
+                  ))}
+                  <h4 className="service__label">{s.pointsLabel}</h4>
+                  <ul className="service__points">
+                    {s.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
                     ))}
                   </ul>
-                  <p className="scale__teams">
-                    <span className="sr-only">Wie er aan werkt: </span>
-                    {s.teams.join(", ")}
-                  </p>
                 </div>
                 {s.word && <Def id={s.word} />}
               </li>
             ))}
-          </ol>
-          <p className="chapter__close">Hoe groot het ook is: één team, één aanspreekpunt, dezelfde afspraken.</p>
+          </ul>
         </section>
 
         <section className="chapter chapter--paper" id="muur" aria-labelledby="muur-title">
@@ -93,7 +76,7 @@ export default function Concept() {
           <Wall />
         </section>
 
-        <section className="chapter chapter--orange" id="ergste" aria-labelledby="ergste-title">
+        <section className="chapter chapter--copper" id="ergste" aria-labelledby="ergste-title">
           <div className="chapter__head">
             <h2 id="ergste-title" className="chapter__title">
               Wat kan er misgaan?
@@ -157,7 +140,7 @@ export default function Concept() {
           </figure>
           <div className="xl__text">
             <p className="xl__size" aria-hidden="true">
-              XL
+              133
             </p>
             <h2 id="xl-title">Grotestraat 133, Drunen</h2>
             <p>
@@ -185,9 +168,18 @@ export default function Concept() {
         </section>
 
         <section className="begin" id="begin" aria-labelledby="begin-title">
-          <h2 id="begin-title" className="begin__title">
-            Begin waar u wilt.
-          </h2>
+          <div className="begin__head">
+            <h2 id="begin-title" className="begin__title">
+              Begin waar u wilt.
+            </h2>
+            <Image
+              src="/images/lazka-bus.jpg"
+              alt="De zwarte Lazka-bus met de tekst We are builders, bij een bouwplaats"
+              width={440}
+              height={230}
+              className="begin__bus"
+            />
+          </div>
           <ul className="begin__ways">
             <li>
               <a href={site.phoneHref}>
@@ -209,19 +201,13 @@ export default function Concept() {
             </li>
           </ul>
           <p className="begin__note">
-            U hoort binnen één werkdag van ons. De opname is gratis en vrijblijvend, de offerte volgt binnen 5 werkdagen.
+            U hoort binnen één werkdag van ons. De opname is gratis en vrijblijvend, de offerte volgt binnen 5 werkdagen.{" "}
+            <Link href="/contact">Adres en openingstijden</Link>
           </p>
         </section>
       </main>
 
-      <footer className="foot">
-        <Logo width={180} ink="currentColor" />
-        <address>
-          {site.name}, {site.street}, {site.postalCode} {site.city}
-        </address>
-        <p>Maandag tot en met vrijdag 07:30 tot 17:00, zaterdag op afspraak.</p>
-        <a href="/privacy">Privacyverklaring</a>
-      </footer>
+      <Foot />
     </>
   );
 }

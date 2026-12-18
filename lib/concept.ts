@@ -3,42 +3,65 @@
  * already makes (see lib/content.ts); nothing is added.
  */
 
-export type Scale = {
-  size: "S" | "M" | "L" | "XL";
+export type Service = {
+  id: string;
   name: string;
-  examples: string[];
-  teams: string[];
+  lead: string;
+  body: string[];
+  points: string[];
+  pointsLabel: string;
   word?: string;
 };
 
-export const scales: Scale[] = [
+/** Lazka's four services, from Kerim's own descriptions (2026-12-18). */
+export const services: Service[] = [
   {
-    size: "S",
-    name: "Iets erbij",
-    examples: ["Een groep erbij", "Een laadpaal op de oprit", "Een nieuwe groepenkast"],
-    teams: ["Elektrotechniek"],
-    word: "groepenkast",
+    id: "nieuwbouw",
+    name: "Nieuwbouw",
+    lead: "Van eerste schets tot sleutel, met één vast aanspreekpunt.",
+    body: [
+      "We hebben alle kennis in huis om de bouw van uw pand te managen. Uw wensen vertalen we direct in het ontwerp, en u spreekt van begin tot eind dezelfde persoon.",
+      "Ons team heeft samen meer dan tien jaar ervaring. We weten waar de zwakke plekken in een bouwproject zitten, en voorkomen zo veel onnodige problemen.",
+    ],
+    pointsLabel: "Wat u krijgt",
+    points: ["Eén vast aanspreekpunt", "Uw wensen direct in het ontwerp", "Domotica en elektra vanaf de eerste tekening"],
+    word: "casco",
   },
   {
-    size: "M",
-    name: "Eén ruimte",
-    examples: ["Een badkamer", "Een keuken", "Een zolder"],
-    teams: ["Renovatie", "Elektrotechniek"],
+    id: "renovatie",
+    name: "Renovatie",
+    lead: "Meer comfort in uw pand, snel en vakkundig.",
+    body: [
+      "We zijn veelzijdig en gespecialiseerd in renovatie, in en rond Drunen. We verbeteren het comfort van uw pand snel en vakkundig, en denken mee over de planning en de aanpak.",
+      "Twijfelt u nog wat er kan? Ons advies is gratis en vrijblijvend.",
+    ],
+    pointsLabel: "Voor wie",
+    points: ["Particuliere woningen", "Bedrijfspanden", "Projectmatig onderhoud van woonwijken"],
     word: "strippen",
   },
   {
-    size: "L",
-    name: "Het hele huis",
-    examples: ["Een aanbouw of opbouw", "Een draagmuur eruit", "Een complete woningrenovatie"],
-    teams: ["Bouw", "Renovatie", "Elektrotechniek"],
-    word: "draagmuur",
+    id: "domotica",
+    name: "Domotica",
+    lead: "Een slim huis, meteen goed aangelegd.",
+    body: [
+      "Comfort en gemak horen bij een goede renovatie. Gaan de muren toch open, dan is dat hét moment om uw huis slim te maken, bijvoorbeeld met verlichting of verwarming die u vanaf uw telefoon bedient.",
+      "Wij leggen het aan, samen met de rest van de elektra.",
+    ],
+    pointsLabel: "En de rest van de elektra",
+    points: ["Groepenkasten vervangen en uitbreiden", "Laadpalen voor thuis en bedrijf", "Zonnepanelen en thuisbatterijen"],
+    word: "domotica",
   },
   {
-    size: "XL",
-    name: "Een heel pand",
-    examples: ["Nieuwbouw", "Een pand dat iets anders wordt, zoals een slagerij die een bedrijfsruimte met twee appartementen wordt"],
-    teams: ["Bouw", "Renovatie", "Elektrotechniek"],
-    word: "transformatie",
+    id: "service",
+    name: "Service en onderhoud",
+    lead: "Voor één pand of een hele wijk.",
+    body: [
+      "Voor het dagelijks onderhoud van uw pand of van meerdere woningen kunt u bij ons terecht.",
+      "Gaat er na de bouw toch iets mis? Onze service- en onderhoudsafdeling is makkelijk bereikbaar en strijkt de plooien snel glad.",
+    ],
+    pointsLabel: "Wat u krijgt",
+    points: ["Dagelijks onderhoud", "Eén pand of meerdere woningen", "Snel geholpen als er iets is"],
+    word: "oplevering",
   },
 ];
 
@@ -49,7 +72,7 @@ export const worst = [
   { fear: "Halverwege komen er kosten bij.", answer: "Meerwerk alleen na uw akkoord, op een vooraf afgesproken prijs.", word: "meerwerk" },
   { fear: "Er valt iets tegen, en u hoort het als laatste.", answer: "Valt er iets tegen, dan hoort u het direct van ons." },
   { fear: "Drie bedrijven, drie planningen, niemand verantwoordelijk.", answer: "Bouw, renovatie en elektra in één team. U heeft één aanspreekpunt." },
-  { fear: "Na de oplevering is iedereen weg.", answer: "Ook daarna blijven we bereikbaar.", word: "oplevering" },
+  { fear: "Na de oplevering is iedereen weg.", answer: "Onze service- en onderhoudsafdeling blijft bereikbaar, ook na de oplevering." },
 ];
 
 /** Construction words, explained. General definitions; Lazka-specific lines only where Lazka already promises it. */
@@ -57,6 +80,10 @@ export const words: Record<string, { term: string; text: string }> = {
   aanbouw: { term: "Aanbouw", text: "Een nieuwe ruimte die tegen het huis wordt gebouwd, meestal op de begane grond." },
   casco: { term: "Casco", text: "Het kale pand: constructie, gevel en dak, nog zonder afwerking en installaties." },
   constructeur: { term: "Constructeur", text: "De specialist die berekent of een constructie sterk genoeg is, bijvoorbeeld als er een draagmuur uit gaat." },
+  domotica: {
+    term: "Domotica",
+    text: "Techniek die uw huis slim maakt, zoals verlichting of verwarming die vanzelf werkt of die u met een app bedient.",
+  },
   draagmuur: {
     term: "Draagmuur",
     text: "Een muur die een deel van het gebouw draagt. Eruit halen kan, maar alleen met een constructieve oplossing, zoals een stalen balk, berekend door een constructeur.",

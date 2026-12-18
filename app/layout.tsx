@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Schibsted_Grotesk } from "next/font/google";
+import { Archivo, Newsreader } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// A plain, sturdy grotesque for everything, at very different sizes; a book
-// serif only for the definitions, as in a dictionary.
-const grotesk = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
+// Archivo, as on lazka.nl, at very different sizes and widths; a book serif
+// only for the definitions, as in a dictionary.
+const grotesk = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-grotesk", display: "swap" });
 const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif", display: "swap", style: ["normal"] });
 
 export const metadata: Metadata = {

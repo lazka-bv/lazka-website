@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 const layers = [
   { id: "afwerking", name: "Afwerking", team: "Renovatie", text: "Stucwerk, tegels, de keuken: wat u straks ziet." },
-  { id: "installatie", name: "Installatie", team: "Elektrotechniek", text: "Leidingen, dozen en groepen: wat u straks gebruikt." },
+  { id: "installatie", name: "Installatie", team: "Domotica en elektra", text: "Leidingen, dozen en groepen: wat u straks gebruikt." },
   { id: "constructie", name: "Constructie", team: "Bouw", text: "Muren, balken en fundering: wat alles draagt." },
 ] as const;
 
