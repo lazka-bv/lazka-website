@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="Patroon van daken">
+<title>Patroon van daken</title>
+<rect width="1920" height="1080" fill="#1a1c1e"/>
+<defs><pattern id="dak" width="96" height="144" patternUnits="userSpaceOnUse"><path fill="#26292c" transform="translate(24.07 18.67) scale(0.42)" d="M48.363 0 0 82.544H19.845L56.562 21.189C56.858 20.696 57.572 20.7 57.863 21.195L93.848 82.544H113.938L65.792 0Z"/><g transform="translate(48.0 72)"><path fill="#26292c" transform="translate(24.07 18.67) scale(0.42)" d="M48.363 0 0 82.544H19.845L56.562 21.189C56.858 20.696 57.572 20.7 57.863 21.195L93.848 82.544H113.938L65.792 0Z"/></g><g transform="translate(-48.0 72)"><path fill="#26292c" transform="translate(24.07 18.67) scale(0.42)" d="M48.363 0 0 82.544H19.845L56.562 21.189C56.858 20.696 57.572 20.7 57.863 21.195L93.848 82.544H113.938L65.792 0Z"/></g></pattern></defs>
+<rect width="1920" height="1080" fill="url(#dak)"/>
+</svg>
