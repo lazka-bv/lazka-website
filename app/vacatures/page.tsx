@@ -56,7 +56,7 @@ export default function VacaturesPage() {
                   </ul>
                 )}
                 <a href={sollicitatie(v.title)} className="button">
-                  Solliciteer als {v.title.toLowerCase()}
+                  Solliciteer direct
                 </a>
               </li>
             ))}

@@ -71,16 +71,16 @@ export const worst = [
 ];
 
 /**
- * Open positions (Kerim, 2026-12-18: loodgieter and stukadoor). Hours and
+ * Open positions (Kerim, 2026-12-18: allround loodgieter / installatiemonteur and stukadoor). Hours and
  * requirements stay out until a partner names them; add them as `hours` and
  * `asks`.
  */
 export type Vacature = { id: string; title: string; text: string; hours?: string; asks?: string[] };
 export const vacatures: Vacature[] = [
   {
-    id: "loodgieter",
-    title: "Loodgieter",
-    text: "Je legt water- en afvoerleidingen aan en plaatst sanitair, in nieuwbouw en bij renovaties van woningen en bedrijfspanden. Je werkt samen met onze bouwers en elektriciens, dus je weet vooraf wanneer jij aan de beurt bent.",
+    id: "installatiemonteur",
+    title: "Allround loodgieter / installatiemonteur",
+    text: "Je legt water- en afvoerleidingen aan, plaatst sanitair en sluit installaties aan, in nieuwbouw en bij renovaties van woningen en bedrijfspanden. Je werkt samen met onze bouwers en elektriciens, dus je weet vooraf wanneer jij aan de beurt bent.",
   },
   {
     id: "stukadoor",
