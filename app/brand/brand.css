@@ -1,0 +1,567 @@
+/* lazka.nl/brand: the brand kit page. Everything sits under .bk, so nothing here touches the rest of the site.
+   Colours and type are the brand kit's own (brain-lazka, Brand/Brand Look.md). */
+.bk {
+  --bk-grafiet: #1a1c1e;
+  --bk-ink-2: #55595e;
+  --bk-wit: #ffffff;
+  --bk-beton: #f3f2ef;
+  --bk-lijn: #d9d6d0;
+  --bk-koper: #b58768;
+  --bk-koper-inkt: #8c5e40;
+  --bk-pad: max(clamp(20px, 4vw, 48px), calc((100% - 1240px) / 2));
+  background: var(--bk-wit);
+  color: var(--bk-grafiet);
+  font-family: var(--bk-font), "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.bk h1,
+.bk h2,
+.bk h3 {
+  margin: 0;
+  font-family: inherit;
+  text-transform: none;
+}
+.bk h1,
+.bk h2 {
+  font-weight: 800;
+  font-variation-settings: "wdth" 108;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+}
+.bk h3 {
+  font-size: 1.1875rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+/* ---------- Opening: the logo as a construction drawing */
+.bk-held {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  padding: clamp(56px, 8vw, 112px) var(--bk-pad) clamp(48px, 6vw, 88px);
+  background: var(--bk-grafiet);
+  color: var(--bk-wit);
+}
+.bk-held h1 {
+  font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.5rem);
+  max-width: 9em;
+}
+.bk-held__tekst p {
+  margin: 22px 0 0;
+  max-width: 34em;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.55;
+  color: rgb(255 255 255 / 0.84);
+}
+.bk-held__acties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.bk-knop {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 22px;
+  border: 1.5px solid currentColor;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.bk-knop:hover {
+  text-decoration: none;
+}
+.bk-knop--koper {
+  background: var(--bk-koper);
+  border-color: var(--bk-koper);
+  color: var(--bk-grafiet);
+}
+.bk-knop--koper:hover {
+  background: var(--bk-wit);
+  border-color: var(--bk-wit);
+}
+.bk-knop--lijn {
+  color: var(--bk-wit);
+}
+.bk-knop--lijn:hover {
+  background: var(--bk-wit);
+  color: var(--bk-grafiet);
+}
+
+.bk-tekening {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.bk-tekening__ruimte {
+  fill: none;
+  stroke: var(--bk-koper);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+.bk-tekening__maat path {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.72);
+  stroke-width: 1;
+}
+.bk-tekening__maat .bk-tekening__tick {
+  stroke: var(--bk-koper);
+  stroke-width: 2.6;
+  stroke-linecap: square;
+}
+.bk-tekening__label {
+  fill: rgb(255 255 255 / 0.86);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.bk-tekening__label--maat {
+  fill: var(--bk-koper);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bk-tekening__maat path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: bk-teken 1.1s 0.35s cubic-bezier(0.3, 0, 0.2, 1) forwards;
+  }
+  .bk-tekening__ruimte,
+  .bk-tekening__label {
+    opacity: 0;
+    animation: bk-verschijn 0.6s 1.2s ease-out forwards;
+  }
+}
+@keyframes bk-teken {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes bk-verschijn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- On this page */
+.bk-inhoud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  padding: 16px var(--bk-pad);
+  background: var(--bk-beton);
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+/* ---------- Sections: heading on the left, content on the right */
+.bk-sectie {
+  display: grid;
+  grid-template-columns: minmax(200px, 290px) minmax(0, 1fr);
+  gap: 28px clamp(32px, 5vw, 80px);
+  padding: clamp(48px, 6vw, 88px) var(--bk-pad);
+  border-top: 1.5px solid var(--bk-grafiet);
+}
+.bk-sectie__kop {
+  align-self: start;
+  position: sticky;
+  top: 24px;
+}
+.bk-sectie__kop h2 {
+  font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.375rem);
+}
+.bk-sectie__kop p {
+  margin: 14px 0 0;
+  color: var(--bk-ink-2);
+}
+/* Links in running text; download chips and icon tiles have their own look. */
+.bk-sectie__kop p:not(.bk-bestanden) a,
+.bk-groep__tekst a,
+.bk-leeg a,
+.bk-ai a {
+  color: var(--bk-koper-inkt);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bk-groep + .bk-groep,
+.bk-groep + .bk-niet {
+  margin-top: 52px;
+}
+.bk-groep__tekst {
+  margin: 6px 0 0;
+  max-width: 40em;
+  color: var(--bk-ink-2);
+}
+
+.bk-bestanden {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+}
+.bk-bestanden--los {
+  margin-top: 20px;
+}
+.bk-bestanden a {
+  color: var(--bk-grafiet);
+  text-decoration: none;
+  padding: 4px 10px;
+  border: 1.5px solid var(--bk-lijn);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.bk-bestanden a:hover {
+  border-color: var(--bk-grafiet);
+  text-decoration: none;
+}
+
+.bk-grond--licht {
+  background: var(--bk-wit);
+  box-shadow: inset 0 0 0 1.5px var(--bk-lijn);
+}
+.bk-grond--donker {
+  background: var(--bk-grafiet);
+}
+.bk-grond--koper {
+  background: var(--bk-koper);
+}
+.bk-grond--beton {
+  background: var(--bk-beton);
+}
+
+/* ---------- Logo */
+.bk-logos,
+.bk-kleuren,
+.bk-iconen,
+.bk-graphics,
+.bk-fotos {
+  display: grid;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bk-logos {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 28px 20px;
+}
+.bk-logo__vlak {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  padding: 11%;
+}
+.bk-logo__vlak img {
+  max-width: 100%;
+  max-height: 100%;
+}
+.bk-logo__vlak--icoon img {
+  width: 46%;
+}
+.bk-logo__vlak--dak img {
+  width: 34%;
+}
+.bk-logo__naam {
+  margin: 12px 0 0;
+  font-weight: 650;
+}
+.bk-niet ul {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 40em;
+}
+.bk-niet li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--bk-lijn);
+}
+.bk-niet li::before,
+.bk-niet li::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 21px;
+  width: 14px;
+  height: 1.7px;
+  background: var(--bk-koper-inkt);
+  transform: rotate(45deg);
+}
+.bk-niet li::after {
+  transform: rotate(-45deg);
+}
+
+/* ---------- Colours */
+.bk-kleuren {
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 28px 18px;
+  margin-top: 0;
+}
+.bk-kleur__vlak {
+  aspect-ratio: 5 / 4;
+  box-shadow: inset 0 0 0 1.5px var(--bk-lijn);
+}
+.bk-kleur__naam {
+  margin: 12px 0 8px;
+  font-weight: 650;
+}
+.bk-kleur__rgb,
+.bk-kleur__gebruik {
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--bk-ink-2);
+}
+.bk-copy {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 1.5px solid var(--bk-grafiet);
+  background: var(--bk-wit);
+  color: var(--bk-grafiet);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+.bk-copy:hover {
+  background: var(--bk-beton);
+}
+.bk-copy__state {
+  flex: none;
+  color: var(--bk-koper-inkt);
+  font-size: 0.8125rem;
+}
+.bk-noot {
+  margin: 28px 0 0;
+  max-width: 44em;
+  font-size: 0.9375rem;
+  color: var(--bk-ink-2);
+}
+
+/* ---------- Type */
+.bk-letter {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+.bk-letter__groot {
+  margin: 0;
+  font-size: clamp(7rem, 4rem + 8vw, 12rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 108;
+  letter-spacing: -0.04em;
+  line-height: 0.78;
+}
+.bk-letter__rollen {
+  margin: 0;
+}
+.bk-letter__rollen div {
+  padding: 14px 0;
+  border-top: 1px solid var(--bk-lijn);
+}
+.bk-letter__rollen div:last-child {
+  border-bottom: 1px solid var(--bk-lijn);
+}
+.bk-letter__rollen dt,
+.bk-letter__rollen dd {
+  margin: 0;
+}
+.bk-letter__rollen dt {
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: var(--bk-ink-2);
+}
+.bk-letter__rollen dd {
+  font-size: 0.875rem;
+  color: var(--bk-ink-2);
+}
+.bk-letter__rollen .bk-letter__kop {
+  margin: 4px 0;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 108;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--bk-grafiet);
+}
+.bk-letter__rollen .bk-letter__tekst {
+  margin: 4px 0;
+  font-size: 1.0625rem;
+  color: var(--bk-grafiet);
+}
+.bk-letter__rollen .bk-letter__label {
+  margin: 4px 0;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  color: var(--bk-grafiet);
+}
+
+/* ---------- Icons */
+.bk-iconen {
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+}
+.bk-iconen a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 4px 12px;
+  background: var(--bk-beton);
+  color: var(--bk-grafiet);
+}
+.bk-iconen a:hover {
+  text-decoration: none;
+  color: var(--bk-koper-inkt);
+  box-shadow: inset 0 0 0 1.5px var(--bk-koper-inkt);
+}
+.bk-icoon svg {
+  display: block;
+  width: 34px;
+  height: 34px;
+}
+.bk-icoon__naam {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--bk-ink-2);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Graphics and photos */
+.bk-graphics,
+.bk-fotos {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 36px 24px;
+  margin-top: 0;
+}
+.bk-graphic__vlak {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: 14px;
+}
+.bk-graphic__vlak img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+.bk-graphic__naam {
+  margin: 12px 0 0;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.bk-graphic__naam span {
+  font-weight: 400;
+  color: var(--bk-ink-2);
+}
+.bk-foto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.bk-leeg {
+  max-width: 40em;
+  padding: 26px 28px;
+  background: var(--bk-beton);
+}
+.bk-leeg p {
+  margin: 0;
+}
+
+/* ---------- For AI models */
+.bk-prompt {
+  max-width: 44em;
+  padding: 24px 26px 26px;
+  border: 1.5px solid var(--bk-grafiet);
+  background: var(--bk-wit);
+  box-shadow: 14px 14px 0 rgb(26 28 30 / 0.22);
+}
+.bk-prompt__uitleg {
+  margin: 0 0 12px;
+  font-weight: 650;
+}
+.bk-copy--prompt {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 16px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.bk-ai {
+  max-width: 44em;
+  margin: 48px 0 0;
+}
+.bk-ai div {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--bk-lijn);
+}
+.bk-ai div:last-child {
+  border-bottom: 1px solid var(--bk-lijn);
+}
+.bk-ai dt,
+.bk-ai dd {
+  margin: 0;
+}
+.bk-ai dt {
+  font-weight: 650;
+}
+.bk-ai dd {
+  color: var(--bk-ink-2);
+}
+
+.bk-voet {
+  margin: 0;
+  padding: 28px var(--bk-pad) 64px;
+  border-top: 1.5px solid var(--bk-grafiet);
+  font-size: 0.9375rem;
+  color: var(--bk-ink-2);
+}
+.bk-voet a {
+  color: var(--bk-koper-inkt);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Small screens */
+@media (max-width: 960px) {
+  .bk-held {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 860px) {
+  .bk-sectie {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bk-sectie__kop {
+    position: static;
+  }
+}
+@media (max-width: 600px) {
+  .bk-tekening__label {
+    font-size: 24px;
+  }
+}
+@media (max-width: 560px) {
+  .bk-letter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bk-ai div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}

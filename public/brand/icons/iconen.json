@@ -1,0 +1,274 @@
+{
+ "pijl-rechts": {
+  "groep": "interface",
+  "naam": "Pijl rechts"
+ },
+ "pijl-links": {
+  "groep": "interface",
+  "naam": "Pijl links"
+ },
+ "pijl-omlaag": {
+  "groep": "interface",
+  "naam": "Pijl omlaag"
+ },
+ "extern": {
+  "groep": "interface",
+  "naam": "Externe link"
+ },
+ "download": {
+  "groep": "interface",
+  "naam": "Download"
+ },
+ "plus": {
+  "groep": "interface",
+  "naam": "Plus"
+ },
+ "min": {
+  "groep": "interface",
+  "naam": "Min"
+ },
+ "vinkje": {
+  "groep": "interface",
+  "naam": "Vinkje"
+ },
+ "sluiten": {
+  "groep": "interface",
+  "naam": "Sluiten"
+ },
+ "menu": {
+  "groep": "interface",
+  "naam": "Menu"
+ },
+ "zoeken": {
+  "groep": "interface",
+  "naam": "Zoeken"
+ },
+ "info": {
+  "groep": "interface",
+  "naam": "Info"
+ },
+ "let-op": {
+  "groep": "interface",
+  "naam": "Let op"
+ },
+ "telefoon": {
+  "groep": "interface",
+  "naam": "Telefoon"
+ },
+ "mail": {
+  "groep": "interface",
+  "naam": "Mail"
+ },
+ "bericht": {
+  "groep": "interface",
+  "naam": "Bericht"
+ },
+ "locatie": {
+  "groep": "interface",
+  "naam": "Locatie"
+ },
+ "klok": {
+  "groep": "interface",
+  "naam": "Klok"
+ },
+ "kalender": {
+  "groep": "interface",
+  "naam": "Kalender"
+ },
+ "persoon": {
+  "groep": "interface",
+  "naam": "Persoon"
+ },
+ "camera": {
+  "groep": "interface",
+  "naam": "Camera"
+ },
+ "foto": {
+  "groep": "interface",
+  "naam": "Foto"
+ },
+ "voor-na": {
+  "groep": "interface",
+  "naam": "Voor en na"
+ },
+ "document": {
+  "groep": "interface",
+  "naam": "Document"
+ },
+ "euro": {
+  "groep": "interface",
+  "naam": "Euro"
+ },
+ "ster": {
+  "groep": "interface",
+  "naam": "Review"
+ },
+ "schild": {
+  "groep": "interface",
+  "naam": "Garantie"
+ },
+ "sleutel": {
+  "groep": "interface",
+  "naam": "Oplevering"
+ },
+ "klembord": {
+  "groep": "interface",
+  "naam": "Van plan tot oplevering"
+ },
+ "helm": {
+  "groep": "interface",
+  "naam": "Vakmensen"
+ },
+ "bus": {
+  "groep": "interface",
+  "naam": "Wij komen langs"
+ },
+ "planning": {
+  "groep": "interface",
+  "naam": "Planning"
+ },
+ "hamer": {
+  "groep": "bouw",
+  "naam": "Bouw"
+ },
+ "fundering": {
+  "groep": "bouw",
+  "naam": "Fundering"
+ },
+ "metselwerk": {
+  "groep": "bouw",
+  "naam": "Metselwerk"
+ },
+ "dak": {
+  "groep": "bouw",
+  "naam": "Dak"
+ },
+ "aanbouw": {
+  "groep": "bouw",
+  "naam": "Aanbouw"
+ },
+ "woning": {
+  "groep": "bouw",
+  "naam": "Woning"
+ },
+ "bedrijfspand": {
+  "groep": "bouw",
+  "naam": "Bedrijfspand"
+ },
+ "kozijn": {
+  "groep": "bouw",
+  "naam": "Kozijn"
+ },
+ "deur": {
+  "groep": "bouw",
+  "naam": "Deur"
+ },
+ "trap": {
+  "groep": "bouw",
+  "naam": "Trap"
+ },
+ "timmerwerk": {
+  "groep": "bouw",
+  "naam": "Timmerwerk"
+ },
+ "rolmaat": {
+  "groep": "bouw",
+  "naam": "Inmeten"
+ },
+ "waterpas": {
+  "groep": "bouw",
+  "naam": "Waterpas"
+ },
+ "tekening": {
+  "groep": "bouw",
+  "naam": "Tekening"
+ },
+ "afmeting": {
+  "groep": "bouw",
+  "naam": "Afmeting"
+ },
+ "vergunning": {
+  "groep": "bouw",
+  "naam": "Vergunning"
+ },
+ "sloop": {
+  "groep": "bouw",
+  "naam": "Sloopwerk"
+ },
+ "verfroller": {
+  "groep": "renovatie",
+  "naam": "Renovatie"
+ },
+ "stucwerk": {
+  "groep": "renovatie",
+  "naam": "Stucwerk"
+ },
+ "tegelwerk": {
+  "groep": "renovatie",
+  "naam": "Tegelwerk"
+ },
+ "isolatie": {
+  "groep": "renovatie",
+  "naam": "Isolatie"
+ },
+ "badkamer": {
+  "groep": "renovatie",
+  "naam": "Badkamer"
+ },
+ "keuken": {
+  "groep": "renovatie",
+  "naam": "Keuken"
+ },
+ "verwarming": {
+  "groep": "renovatie",
+  "naam": "Verwarming"
+ },
+ "kraan": {
+  "groep": "renovatie",
+  "naam": "Loodgieterswerk"
+ },
+ "bliksem": {
+  "groep": "elektra",
+  "naam": "Elektrotechniek"
+ },
+ "groepenkast": {
+  "groep": "elektra",
+  "naam": "Groepenkast"
+ },
+ "stopcontact": {
+  "groep": "elektra",
+  "naam": "Stopcontact"
+ },
+ "schakelaar": {
+  "groep": "elektra",
+  "naam": "Schakelaar"
+ },
+ "lamp": {
+  "groep": "elektra",
+  "naam": "Verlichting"
+ },
+ "laadpaal": {
+  "groep": "elektra",
+  "naam": "Laadpaal"
+ },
+ "zonnepaneel": {
+  "groep": "elektra",
+  "naam": "Zonnepanelen"
+ },
+ "thuisbatterij": {
+  "groep": "elektra",
+  "naam": "Thuisbatterij"
+ },
+ "domotica": {
+  "groep": "elektra",
+  "naam": "Domotica"
+ },
+ "warmtepomp": {
+  "groep": "elektra",
+  "naam": "Warmtepomp"
+ },
+ "kabel": {
+  "groep": "elektra",
+  "naam": "Bekabeling"
+ }
+}
