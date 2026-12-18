@@ -90,8 +90,26 @@ a:hover {
 }
 
 .section--copper :focus-visible,
-.hero :focus-visible {
+.hero :focus-visible,
+.here :focus-visible,
+.page-head :focus-visible {
   outline-color: var(--ink);
+}
+
+::selection {
+  background: var(--copper);
+  color: var(--ink);
+}
+
+:root {
+  accent-color: var(--copper);
+  caret-color: var(--copper-ink);
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
 }
 
 .sr-only {
@@ -385,7 +403,7 @@ a:hover {
   padding: clamp(24px, 3vw, 36px);
   background: var(--ink);
   color: var(--paper);
-  box-shadow: 14px 14px 0 rgb(26 28 30 / 0.22);
+  box-shadow: 0 24px 48px -20px rgb(26 28 30 / 0.55);
 }
 
 .score__grid {
@@ -807,7 +825,7 @@ a:hover {
   padding: clamp(28px, 4vw, 56px);
 }
 
-.project__kicker {
+.project__meta {
   color: var(--copper);
   font-size: 0.9375rem;
   font-weight: 650;
@@ -820,7 +838,7 @@ a:hover {
   letter-spacing: -0.025em;
 }
 
-.project__text p:not(.project__kicker) {
+.project__text p:not(.project__meta) {
   max-width: 30em;
   color: #d2d2d2;
 }
@@ -1038,7 +1056,12 @@ a:hover {
 }
 
 .foot li + li {
-  margin-top: 0.4rem;
+  margin-top: 0.15rem;
+}
+
+.foot li a {
+  display: inline-block;
+  padding-block: 0.2rem;
 }
 
 .foot a {
@@ -1104,7 +1127,7 @@ a:hover {
 }
 
 .prose {
-  max-width: 40em;
+  max-width: 60ch;
 }
 
 .prose h2 {
@@ -1498,6 +1521,13 @@ a:hover {
   color: var(--ink-2);
   font-size: 1rem;
   font-weight: 600;
+}
+
+.ways__big,
+.begin__ways a,
+.ways__facts dd,
+.foot__base {
+  font-variant-numeric: tabular-nums;
 }
 
 .ways__big {

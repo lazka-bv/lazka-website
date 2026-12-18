@@ -91,10 +91,10 @@ export default function Home() {
 
       <section className="project" id="projecten" aria-labelledby="project-title">
         <div className="project__text">
-          <p className="project__kicker">Eigen ontwikkeling, realisatie 2026 tot 2027</p>
           <h2 id="project-title" className="project__title">
             Grotestraat 133, Drunen
           </h2>
+          <p className="project__meta">Eigen ontwikkeling, realisatie 2026 tot 2027</p>
           <p>
             Een voormalige slagerij wordt een bedrijfsruimte met twee appartementen. Dit project ontwikkelen en bouwen we zelf, van ontwerp tot
             oplevering.
