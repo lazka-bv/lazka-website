@@ -1,7 +1,7 @@
 {
  "naam": "Lazka B.V.",
  "bijgewerkt": "2026-12-18",
- "uitleg": "https://lazka.nl/brand",
+ "uitleg": "https://lazka.nl/huisstijl",
  "agents": "/brand/AGENTS.md",
  "kleuren": [
   {
@@ -922,6 +922,6 @@
  "fotos": [],
  "zip": {
   "pad": "lazka-brand-kit.zip",
-  "bytes": 3530419
+  "bytes": 3530431
  }
 }

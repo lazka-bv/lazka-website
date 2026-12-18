@@ -4,7 +4,7 @@ You are making something for Lazka B.V., a building company in Drunen, the Nethe
 
 ## The kit
 
-- **Brand kit page** (Dutch, for people): https://lazka.nl/brand
+- **Brand kit page** (Dutch, for people): https://lazka.nl/huisstijl
 - **brand.json**: colours, type and every file with its address, machine-readable: https://lazka.nl/brand/brand.json
 - **Everything in one download:** https://lazka.nl/brand/lazka-brand-kit.zip
 - **Logos:** `https://lazka.nl/brand/logos/svg/<name>.svg`, also as `png/<name>-<width>.png` and `pdf/<name>.pdf`. Start with `lazka-logo-grafiet` on light backgrounds and `lazka-logo-wit` on dark ones.
@@ -174,7 +174,7 @@ How Lazka looks: colours, type, layout, the graphic language and photo style, wi
 | `koper-inkt` | Koper donker | #8c5e40 | 140 94 64 | Copper-coloured text and links on wit or beton | Koperkleurige tekst en links op wit of beton |
 | `grijs` | Grijs | #9a9da1 | 154 157 161 | Only for drawings on grafiet (the afwerking in the house in section) | Alleen voor tekeningen op grafiet (de afwerking in de doorsnede) |
 
-Grafiet and wit carry almost everything; copper is the accent that makes it Lazka. The Gebruik columns here and under Type are for the Dutch page on lazka.nl/brand.
+Grafiet and wit carry almost everything; copper is the accent that makes it Lazka. The Gebruik columns here and under Type are for the Dutch page on lazka.nl/huisstijl.
 
 #### Contrast (WCAG 2.1, computed)
 

@@ -3,3 +3,15 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# The brand kit page and its files for models are only for people who have the link (see app/huisstijl/page.tsx).
+/huisstijl
+  X-Robots-Tag: noindex, nofollow
+/brand/AGENTS.md
+  X-Robots-Tag: noindex, nofollow
+/brand/brand.json
+  X-Robots-Tag: noindex, nofollow
+/brand/llms.txt
+  X-Robots-Tag: noindex, nofollow
+/brand/lazka-brand-kit.zip
+  X-Robots-Tag: noindex, nofollow

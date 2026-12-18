@@ -1,4 +1,4 @@
-/* lazka.nl/brand: the brand kit page. Everything sits under .bk, so nothing here touches the rest of the site.
+/* lazka.nl/huisstijl: the brand kit page. Everything sits under .bk, so nothing here touches the rest of the site.
    The colours (--bk-grafiet …) and the type scale (--bk-t-display … --bk-t-small) are set on .bk from brand.json,
    which the vault writes from Brand Look (brain-lazka, Brand/Brand Look.md). Add no colour or size of its own here. */
 .bk {

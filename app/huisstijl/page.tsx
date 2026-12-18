@@ -6,17 +6,21 @@ import { Archivo } from "next/font/google";
 import { Copy } from "./Copy";
 import "./brand.css";
 
-// lazka.nl/brand: Lazka's public brand kit. Everything it lists comes from public/brand/, which the
-// vault's brand kit tool writes (brain-lazka, Brand/tools/brandkit.py publish). Change the kit there,
-// not in public/brand/. The page has its own styles, all under .bk, and shares nothing else. Its colours and
-// type scale are brand.json's, set as CSS variables on .bk, so the page follows Brand Look by itself.
+// lazka.nl/huisstijl: Lazka's brand kit. Hidden at the owner's request (2026-12-18): no page links to it,
+// it is not in the sitemap and it carries noindex (here and in public/_headers), so only people with the
+// link find it. Don't add a redirect from the old /brand either: that would show the way here.
+// Everything it lists comes from public/brand/ (served under /brand/...), which the vault's brand kit tool
+// writes (brain-lazka, Brand/tools/brandkit.py publish). Change the kit there, not in public/brand/.
+// The page has its own styles, all under .bk, and shares nothing else. Its colours and type scale are
+// brand.json's, set as CSS variables on .bk, so the page follows Brand Look by itself.
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--bk-font", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Huisstijl",
   description:
     "Logo's, kleuren, lettertype, iconen en graphics van Lazka B.V. om te downloaden, met de regels voor drukkers, reclamemakers en AI-modellen.",
-  alternates: { canonical: "/brand" },
+  alternates: { canonical: "/huisstijl" },
+  robots: { index: false, follow: false },
 };
 
 type Kleur = { token: string; naam: string; hex: string; rgb: string; gebruik: string };
