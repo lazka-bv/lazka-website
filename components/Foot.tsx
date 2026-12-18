@@ -37,6 +37,9 @@ export function Foot() {
             <li>
               <Link href="/contact">Contact</Link>
             </li>
+            <li>
+              <Link href="/brand">Huisstijl</Link>
+            </li>
           </ul>
         </nav>
         <div>
