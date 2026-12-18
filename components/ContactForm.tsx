@@ -9,7 +9,7 @@ const soorten = ["Bouw", "Renovatie", "Elektrotechniek", "Weet ik nog niet"];
 /**
  * The request goes out as an email from the visitor's own mail app, to the info address.
  * Nothing is stored on the website. To deliver it straight to the inbox instead,
- * replace `send` with a POST to a form backend; the rest of the form stays as it is.
+ * replace the mailto at the end of `onSubmit` with a POST to a form backend; the rest stays.
  */
 export function ContactForm() {
   const [soort, setSoort] = useState("");

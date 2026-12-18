@@ -17,7 +17,7 @@ Design: the 2026-12-18 redesign, built on direction C2 "Openheid". One family (A
 | `/werkwijze` | The four steps, what the customer gets at each, the promises |
 | `/projecten`, `/projecten/<slug>` | Projects, generated from `lib/content.ts` |
 | `/over-ons` | Who Lazka is, company details, the team (once filled in) |
-| `/contact` | Request a free opname. The form opens the visitor's mail app with the request filled in, to info@lazka.nl; swap `send` for a form backend to deliver it directly |
+| `/contact` | Request a free opname. The form opens the visitor's mail app with the request filled in, to info@lazka.nl; replace the mailto in `onSubmit` with a form backend to deliver it directly |
 | `/privacy` | Privacy statement |
 
 ## Content rules
