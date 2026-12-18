@@ -13,6 +13,7 @@
   --line: #d9d6d0;
   --copper: #b58768;
   --copper-ink: #8c5e40;
+  --grijs: #9a9da1; /* only for drawings on grafiet */
   --gutter: clamp(20px, 4vw, 48px);
   --pad: max(var(--gutter), calc((100% - 1240px) / 2));
   --sans: var(--font-grotesk), "Helvetica Neue", Arial, sans-serif;
@@ -577,7 +578,7 @@ dd {
 
 .house__a {
   fill: none;
-  stroke: #9a9da1;
+  stroke: var(--grijs);
   stroke-width: 1.25;
   opacity: var(--p3, 1);
 }
@@ -588,7 +589,8 @@ dd {
 }
 
 .house__tiles {
-  stroke: #6b6f74;
+  stroke: var(--grijs);
+  stroke-opacity: 0.6;
 }
 
 .house__window rect {
@@ -639,7 +641,7 @@ dd {
 }
 
 .house__legend li:nth-child(3)::before {
-  border-color: #9a9da1;
+  border-color: var(--grijs);
   background: rgb(255 255 255 / 0.12);
 }
 
