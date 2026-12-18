@@ -1,4 +1,4 @@
-/* lazka.nl/brand: the brand kit page. Everything sits under .bk, so nothing here touches the rest of the site.
+/* lazka.nl/huisstijl: the brand kit page. Everything sits under .bk, so nothing here touches the rest of the site.
    The colours (--bk-grafiet …) and the type scale (--bk-t-display … --bk-t-small) are set on .bk from brand.json,
    which the vault writes from Brand Look (brain-lazka, Brand/Brand Look.md). Add no colour or size of its own here. */
 .bk {
@@ -8,6 +8,16 @@
   font-family: var(--bk-font), "Helvetica Neue", Arial, sans-serif;
   font-size: var(--bk-t-body);
   line-height: 1.55;
+}
+/* Links carry no underline until hovered, whatever the site's own link style is. Running text and the contact ways
+   underline theirs; buttons, chips and icon tiles never do. Their own rules below outweigh these two. */
+:where(.bk) a {
+  color: inherit;
+  text-decoration: none;
+}
+:where(.bk) a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .bk h1,
 .bk h2,

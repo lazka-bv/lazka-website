@@ -4,5 +4,5 @@
 
 - [AGENTS.md](https://lazka.nl/brand/AGENTS.md): the brand brief for models: voice, look, logo use, what not to do
 - [brand.json](https://lazka.nl/brand/brand.json): colours, type with its scale on screen, and every file, machine-readable
-- [Brand kit page](https://lazka.nl/brand): the same, for people, in Dutch
+- [Brand kit page](https://lazka.nl/huisstijl): the same, for people, in Dutch
 - [lazka-brand-kit.zip](https://lazka.nl/brand/lazka-brand-kit.zip): all public files in one download
