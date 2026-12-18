@@ -4,4 +4,7 @@
 /diensten /#diensten 301
 /diensten/* /#diensten 301
 /werkwijze /#werkwijze 301
-/over-ons /#over 301
+/over-ons / 301
+/vacature /vacatures 301
+/vacature/* /vacatures 301
+/werken-bij /vacatures 301

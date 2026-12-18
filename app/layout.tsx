@@ -1,15 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Inter, IBM_Plex_Mono } from "next/font/google";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
+import { Archivo } from "next/font/google";
+import { Foot } from "@/components/Foot";
+import { Top } from "@/components/Top";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// Fonts are downloaded at build time and served from lazka.nl itself,
-// so visitors never connect to Google.
-const archivo = Archivo({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-display" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
-const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
+// Archivo, as on lazka.nl, with a slightly wider cut for headings.
+const grotesk = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-grotesk", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -31,7 +28,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#141414",
+  themeColor: "#1a1c1e",
 };
 
 const jsonLd = {
@@ -63,11 +60,14 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="nl" className={`${archivo.variable} ${inter.variable} ${plexMono.variable}`}>
+    <html lang="nl" className={`${grotesk.variable}`}>
       <body>
-        <Header />
-        <main id="inhoud">{children}</main>
-        <Footer />
+        <a className="skip" href="#inhoud">
+          Naar de inhoud
+        </a>
+        <Top />
+        {children}
+        <Foot />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>
