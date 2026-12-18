@@ -291,6 +291,13 @@ a.bk-knop--lijn:hover {
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: 28px 20px;
 }
+/* Six icons: one row per background, so each variant stands above its twin. */
+@media (min-width: 760px) {
+  .bk-logos--icoon {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 736px;
+  }
+}
 .bk-logo__vlak {
   display: grid;
   place-items: center;

@@ -72,19 +72,24 @@ const soorten = [
     soort: "icoon",
     titel: "Icoon",
     tekst:
-      "Het dak op een vierkant, of de hele A uit het logo met de driehoek erin. Voor app-iconen en profielfoto's; past ook in een ronde uitsnede. Als favicon alleen het dak: de driehoek is pas vanaf 32 pixels te zien.",
+      "Het dak op een vierkant, de hele A uit het logo met de driehoek erin, of die A met een tweede dak als extra laag. Voor app-iconen en profielfoto's; past ook in een ronde uitsnede. Als favicon alleen het dak: de driehoek is pas vanaf 32 pixels te zien, de extra laag vanaf 64.",
   },
   { soort: "dak", titel: "Dak", tekst: "Het koperen dak uit het logo, los: voor stempels, opsommingen en hoeken." },
 ];
-const kleurVolgorde = ["grafiet", "wit", "grafiet-mono", "wit-mono", "zwart", "koper", "grafiet-driehoek", "koper-driehoek"];
+// The icons stand as a grid: one row per background, the roof, the triangle and the extra layer side by side.
+const kleurVolgorde = ["grafiet", "grafiet-driehoek", "grafiet-lagen", "wit", "grafiet-mono", "wit-mono", "zwart", "koper", "koper-driehoek", "koper-lagen"];
+
+const icoonNamen: Record<string, string> = {
+  grafiet: "Grafiet met koper",
+  koper: "Koper met grafiet",
+  "grafiet-driehoek": "Grafiet met driehoek",
+  "koper-driehoek": "Koper met driehoek",
+  "grafiet-lagen": "Grafiet met extra laag",
+  "koper-lagen": "Koper met extra laag",
+};
 
 function logoNaam(l: LogoFile) {
-  if (l.soort === "icoon")
-    return (
-      { grafiet: "Grafiet met koper", koper: "Koper met grafiet", "grafiet-driehoek": "Grafiet met driehoek", "koper-driehoek": "Koper met driehoek" }[
-        l.kleur
-      ] ?? l.kleur
-    );
+  if (l.soort === "icoon") return icoonNamen[l.kleur] ?? l.kleur;
   if (l.soort === "dak") return { grafiet: "Grafiet", wit: "Wit", zwart: "Zwart", koper: "Koper" }[l.kleur] ?? l.kleur;
   return (
     { grafiet: "Grafiet met koper", wit: "Wit met koper", "grafiet-mono": "Grafiet, één kleur", "wit-mono": "Wit, één kleur", zwart: "Zwart" }[
@@ -243,7 +248,7 @@ export default function BrandPage() {
             <div key={s.soort} className="bk-groep">
               <h3>{s.titel}</h3>
               <p className="bk-groep__tekst">{s.tekst}</p>
-              <ul className="bk-logos">
+              <ul className={`bk-logos bk-logos--${s.soort}`}>
                 {logos(s.soort).map((l) => (
                   <li key={l.naam} className="bk-logo">
                     <div className={`bk-logo__vlak bk-grond--${logoGrond(l)} bk-logo__vlak--${l.soort}`}>
