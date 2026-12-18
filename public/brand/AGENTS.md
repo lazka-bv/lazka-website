@@ -172,8 +172,9 @@ How Lazka looks: colours, type, layout, the graphic language and photo style, wi
 | `lijn` | Lijn | #d9d6d0 | 217 214 208 | Thin dividers and borders on wit | Dunne scheidingslijnen op wit |
 | `koper` | Koper | #b58768 | 181 135 104 | The roof in the logo, accents, copper sections, large numbers | Het dak in het logo, accenten, koperen vlakken, grote cijfers |
 | `koper-inkt` | Koper donker | #8c5e40 | 140 94 64 | Copper-coloured text and links on wit or beton | Koperkleurige tekst en links op wit of beton |
+| `grijs` | Grijs | #9a9da1 | 154 157 161 | Only for drawings on grafiet (the afwerking in the house in section) | Alleen voor tekeningen op grafiet (de afwerking in de doorsnede) |
 
-Grafiet and wit carry almost everything; copper is the accent that makes it Lazka. The Gebruik column is for the Dutch page on lazka.nl/brand.
+Grafiet and wit carry almost everything; copper is the accent that makes it Lazka. The Gebruik columns here and under Type are for the Dutch page on lazka.nl/brand.
 
 #### Contrast (WCAG 2.1, computed)
 
@@ -183,6 +184,7 @@ Grafiet and wit carry almost everything; copper is the accent that makes it Lazk
 | ink-2 on wit / beton | 7.1 / 6.3 | all text |
 | wit on grafiet | 17.1 | all text |
 | koper on grafiet | 5.4 | all text |
+| grijs on grafiet | 6.3 | lines in drawings; not for text |
 | grafiet on koper | 5.4 | all text (copper sections) |
 | koper-inkt on wit / beton | 5.5 / 5.0 | all text, links |
 | koper on wit | 3.2 | only text from 24 px (19 px bold), icons, lines |
@@ -202,10 +204,26 @@ One family: **Archivo** (variable, widths 62–125, weights 100–900), free und
 | Role | Weight | Width | Size and spacing |
 |---|---|---|---|
 | Headings | 800 | 108 | tracking −0.02 to −0.03 em, line height 1.0–1.05 |
-| Lead text | 400 | 100 | 17–20 px, line height 1.55 |
+| Lead text | 400 (650 under a heading) | 100 | 18–22 px, line height 1.5 |
 | Body | 400 | 100 | 17 px on screen, 10–11 pt in print, line height 1.5–1.6 |
 | Labels, buttons, table heads | 650 | 100 | 15 px, no capitals |
 | Big numbers (96%) | 800 | 108 | tracking −0.03 em |
+
+**Scale on screen** (one step per role, fluid from 360 to 1440 px; the site's tokens `--t-…`):
+
+| Step | Size | Used for | Gebruik |
+|---|---|---|---|
+| Display | 40–74 px | the homepage's opening line only | alleen de openingsregel van de homepage |
+| H1 | 36–68 px | page titles, the closing call to action | paginatitels, de afsluitende oproep |
+| H2 | 34–60 px | section titles, project title | sectietitels, de projecttitel |
+| H3 | 26–38 px | service names, vacancy titles | namen van diensten en vacatures |
+| H4 | 20–26 px | steps, list links, contact ways | stappen, lijstlinks, contactwegen |
+| Lead | 18–22 px | the text under a heading, FAQ questions | de tekst onder een kop, veelgestelde vragen |
+| Body | 17 px | text | lopende tekst |
+| Label | 15 px | labels and buttons | labels en knoppen |
+| Small | 13 px | captions | bijschriften |
+
+Body text is `grafiet`; `ink-2` only for secondary lines next to grafiet text.
 
 - Sentence case everywhere (Brand Voice). Capitals only in the logo's tagline, which is part of the logo files: never retype it.
 - Where Archivo can't be installed (a customer's Word, an email client): Arial. Never a script, serif or rounded font.
@@ -221,20 +239,22 @@ Use only the files in `logos/`. The full logo (wordmark, copper rule, tagline) w
 - **Copper:** as one accent per view (a band, the roof, a number, a rule) or as a whole copper section with grafiet text.
 - **Hard shadow** for one highlighted card per page at most: 14 px 14 px 0, grafiet at 22%. No soft or blurred shadows.
 - **Grid:** content at most 1240 px wide, outer margin 20–48 px; print on A4 with 18–20 mm margins.
-- **Buttons:** grafiet fill with wit text, or a 1.5 px line with grafiet text; weight 650; an arrow icon from the set may follow the label.
+- **Buttons:** grafiet fill with wit text, or a 1.5 px line with grafiet text; weight 650; an icon from the set may lead or follow the label.
+- **Action colours:** on `wit`, `beton` and `koper` the main action is `grafiet`; on `grafiet` it is `koper` with grafiet text. `koper` is never a text link on wit (too little contrast); use `koper-inkt` there. One main action per view, named for what happens ("Vraag een gratis opname aan", "Bel 0416 234 253"); the menu's button stays "Contact".
 
 ### Graphic language
 
 Drawn, not decorated: every graphic explains something. All of them are in graphics.
-- **The roof** (^) from the logo: as a pattern, a bullet or a frame corner, in copper or grafiet.
+- **The roof** (^) from the logo: as a pattern, a bullet or a frame corner, in copper or grafiet. On the site it is the bullet of every list of points.
+- **The house in section** (doorsnede): constructie in `wit`, installatie en elektra in `koper`, afwerking in `grijs` (rooms as wit at 7%), on a `grafiet` sheet. It opens the homepage and says in one drawing that one team does all three.
 - **The dimension line** (maatlijn) with 45° copper ticks: for time and steps, as on a building drawing.
 - **96 of 100 squares:** the planning score.
-- **The wall in three layers:** afwerking, installatie, constructie, one per trade.
+- **The wall in three layers:** afwerking, installatie, constructie, one per trade (the house in section is its large form).
 - **The region:** lines from Drunen to the towns Lazka works in.
 
 ### Icons
 
-Line icons on a 24 px grid, stroke 1.7, round ends, in grafiet or wit; copper for at most one highlighted icon. Never fill them, never mix in other icon sets. Set and rules: icons.
+Line icons on a 24 px grid, stroke 1.7, round ends, in grafiet or wit; `koper` or `koper-inkt` as a marker next to text (service names, the trust strip, contact ways), never as the only carrier of meaning. Never fill them, never mix in other icon sets. Set and rules: icons.
 
 ### Photos
 
@@ -242,4 +262,4 @@ Real Lazka work only, in daylight, verticals straight, no filters. Before and af
 
 ### Motion
 
-Drawings build up once (squares fill, the wall opens, lines run from Drunen), slow and linear, and everything stays readable without the animation; honour "reduce motion".
+Drawings build up once (squares fill, the house builds layer by layer, the steps line runs, lines run from Drunen), slow and linear, and only forward: what is built stays built when you scroll back. Everything stays readable without the animation; honour "reduce motion" by showing the finished drawing. Motion that answers an action (a question opening, a list link moving its arrow) is short (0.2–0.3 s) and changes no layout.
