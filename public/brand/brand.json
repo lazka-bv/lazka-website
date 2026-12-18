@@ -238,6 +238,17 @@
    "pdf": "logos/pdf/lazka-icoon-grafiet-driehoek.pdf"
   },
   {
+   "naam": "lazka-icoon-grafiet-lagen",
+   "soort": "icoon",
+   "kleur": "grafiet-lagen",
+   "svg": "logos/svg/lazka-icoon-grafiet-lagen.svg",
+   "png": [
+    "logos/png/lazka-icoon-grafiet-lagen-512.png",
+    "logos/png/lazka-icoon-grafiet-lagen-1024.png"
+   ],
+   "pdf": "logos/pdf/lazka-icoon-grafiet-lagen.pdf"
+  },
+  {
    "naam": "lazka-icoon-grafiet",
    "soort": "icoon",
    "kleur": "grafiet",
@@ -258,6 +269,17 @@
     "logos/png/lazka-icoon-koper-driehoek-1024.png"
    ],
    "pdf": "logos/pdf/lazka-icoon-koper-driehoek.pdf"
+  },
+  {
+   "naam": "lazka-icoon-koper-lagen",
+   "soort": "icoon",
+   "kleur": "koper-lagen",
+   "svg": "logos/svg/lazka-icoon-koper-lagen.svg",
+   "png": [
+    "logos/png/lazka-icoon-koper-lagen-512.png",
+    "logos/png/lazka-icoon-koper-lagen-1024.png"
+   ],
+   "pdf": "logos/pdf/lazka-icoon-koper-lagen.pdf"
   },
   {
    "naam": "lazka-icoon-koper",
@@ -944,6 +966,6 @@
  "fotos": [],
  "zip": {
   "pad": "lazka-brand-kit.zip",
-  "bytes": 3577477
+  "bytes": 3641784
  }
 }
