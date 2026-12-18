@@ -59,20 +59,6 @@ export default function ContactPage() {
               Vraag een gratis opname aan
             </a>
           </div>
-          <dl className="ways__facts">
-            <div>
-              <dt>Bedrijf</dt>
-              <dd>{site.name}</dd>
-            </div>
-            <div>
-              <dt>KvK</dt>
-              <dd>{site.kvk}</dd>
-            </div>
-            <div>
-              <dt>BTW</dt>
-              <dd>{site.btw}</dd>
-            </div>
-          </dl>
         </section>
     </main>
   );

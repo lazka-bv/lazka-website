@@ -1874,7 +1874,6 @@ dd {
 
 .ways__big,
 .begin__ways a,
-.ways__facts dd,
 .foot__base {
   font-variant-numeric: tabular-nums;
 }
@@ -1920,23 +1919,6 @@ a.ways__big:hover {
   font-size: var(--t-lead);
   font-weight: 600;
   line-height: 1.35;
-}
-
-.ways__facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 2.5rem;
-  margin-top: clamp(32px, 4vw, 56px);
-  font-size: var(--t-label);
-}
-
-.ways__facts dt {
-  color: var(--ink-2);
-}
-
-.ways__facts dd {
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 820px) {
