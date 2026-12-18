@@ -10,11 +10,14 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <>
-      <section className="page-head">
-        <h1 className="display h2">Privacyverklaring</h1>
-        <p>Laatst bijgewerkt: 17 december 2026</p>
+      <section className="page-head page-head--short">
+        <div className="wrap">
+          <h1 className="display">Privacy&shy;verklaring</h1>
+          <p className="lead">Laatst bijgewerkt op 18 december 2026.</p>
+        </div>
       </section>
-      <section className="section prose" style={{ paddingTop: 0 }}>
+      <section className="section section--tight">
+        <div className="wrap prose">
         <p>
           Lazka B.V. ({site.street}, {site.postalCode} {site.city}) gaat zorgvuldig om met uw persoonsgegevens en houdt zich aan de Algemene
           Verordening Gegevensbescherming (AVG). Hieronder leest u welke gegevens wij verwerken en waarom.
@@ -61,8 +64,11 @@ export default function PrivacyPage() {
         <p>
           Lazka B.V., {site.street}, {site.postalCode} {site.city}
           <br />
-          <a href={site.phoneHref}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={site.phoneHref}>{site.phoneDisplay}</a>
+          <br />
+          <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
+        </div>
       </section>
     </>
   );

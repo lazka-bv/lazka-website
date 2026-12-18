@@ -29,7 +29,7 @@ export function Logo({ ink = "#fffef8", roof = "#b58768", width = 176, tagline =
             textLength="555"
             lengthAdjust="spacing"
             fill={ink}
-            style={{ fontFamily: "var(--font-body), Arial, sans-serif", fontSize: 22, letterSpacing: "0.08em" }}
+            style={{ fontFamily: "var(--font-archivo), Arial, sans-serif", fontSize: 22, letterSpacing: "0.08em" }}
           >
             BOUW  |  RENOVATIE  |  ELEKTROTECHNIEK
           </text>

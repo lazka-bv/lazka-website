@@ -1,62 +1,67 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactForm } from "@/components/ContactForm";
-import { Mail, Phone, Pin } from "@/components/Icons";
+import { Clock, Mail, Phone, Pin } from "@/components/Icons";
+import { Maatlijn } from "@/components/Maatlijn";
+import { intakePoints, intakeSpans } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact en offerte aanvragen",
-  description: "Vraag gratis en vrijblijvend een offerte aan bij Lazka in Drunen. U hoort binnen één werkdag van ons.",
+  title: "Gratis opname aanvragen",
+  description: "Vraag gratis en vrijblijvend een opname aan bij Lazka in Drunen. U hoort binnen één werkdag van ons, de offerte volgt binnen 5 werkdagen.",
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
     <>
-      <section className="page-head copper">
-        <h1 className="display h1">Vertel ons wat u wilt bouwen.</h1>
-        <p className="lead">We komen bij u kijken, gratis en vrijblijvend. U hoort binnen één werkdag van ons.</p>
+      <section className="page-head page-head--short">
+        <div className="wrap">
+          <Breadcrumbs trail={[["/contact", "Contact"]]} />
+          <h1 className="display">Gratis opname aanvragen</h1>
+          <p className="lead">Vertel ons kort wat u wilt. U hoort binnen één werkdag van ons, en we komen gratis en vrijblijvend bij u kijken.</p>
+        </div>
       </section>
-      <section className="section contact">
-        <ContactForm />
-        <div className="contact__aside">
-          <div>
-            <h2>Direct contact</h2>
-            <p>
-              <a className="phone-link" href={site.phoneHref} style={{ paddingInline: 0 }}>
-                <Phone size={20} />
-                {site.phone}
+      <section className="section section--tight">
+        <div className="wrap contact">
+          <ContactForm />
+          <aside className="contact__aside" aria-label="Direct contact">
+            <div className="contact__block">
+              <h2 className="h3">Liever direct contact?</h2>
+              <a className="contact__phone" href={site.phoneHref}>
+                <Phone size={22} />
+                {site.phoneDisplay}
               </a>
-              <br />
-              <a className="phone-link" href={`mailto:${site.email}`} style={{ paddingInline: 0, paddingTop: 0 }}>
-                <Mail size={20} />
+              <a className="link-icon" href={`mailto:${site.email}`}>
+                <Mail size={18} />
                 {site.email}
               </a>
-            </p>
-          </div>
-          <div>
-            <h2>Kantoor</h2>
-            <p style={{ display: "flex", gap: 10 }}>
-              <Pin size={20} />
-              <span>
-                Lazka B.V.
-                <br />
-                {site.street}
-                <br />
-                {site.postalCode} {site.city}
-              </span>
-            </p>
-          </div>
-          <div>
-            <h2>Openingstijden</h2>
-            <dl className="hours">
-              {site.hours.map(([d, h]) => (
-                <div key={d}>
-                  <dt>{d}</dt>
-                  <dd>{h}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+            </div>
+            <div className="contact__block">
+              <h2 className="h3">Wat er daarna gebeurt</h2>
+              <Maatlijn caption="Wat er na uw aanvraag gebeurt" points={intakePoints} spans={intakeSpans} total="Gratis en vrijblijvend" />
+            </div>
+            <div className="contact__block">
+              <h2 className="h3">Kantoor</h2>
+              <a className="link-icon" href={site.mapsUrl} rel="noopener" target="_blank">
+                <Pin size={18} />
+                <span>
+                  {site.street}, {site.postalCode} {site.city}
+                </span>
+              </a>
+              <dl className="hours">
+                {site.hours.map(([d, h]) => (
+                  <div key={d}>
+                    <dt>
+                      <Clock size={16} />
+                      {d}
+                    </dt>
+                    <dd>{h}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </aside>
         </div>
       </section>
     </>

@@ -1,15 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Inter, IBM_Plex_Mono } from "next/font/google";
-import { Header } from "@/components/Header";
+import { Archivo } from "next/font/google";
+import { ActionBar } from "@/components/ActionBar";
 import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
+import { services } from "@/lib/content";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// Fonts are downloaded at build time and served from lazka.nl itself,
-// so visitors never connect to Google.
-const archivo = Archivo({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-display" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
-const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
+// One family, used across its width axis: wide for headings, normal for text,
+// narrow for the labels on the dimension lines. Downloaded at build time and
+// served from lazka.nl itself, so visitors never connect to Google.
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -24,25 +26,28 @@ export const metadata: Metadata = {
     locale: "nl_NL",
     url: site.url,
     siteName: "Lazka",
-    title: "Lazka | Bouw, renovatie en elektrotechniek",
+    title: "Lazka | Bouw, renovatie en elektrotechniek in één team",
     description: site.description,
-    images: [{ url: "/images/grotestraat-133-impressie.webp", width: 1920, height: 1546, alt: "Impressie van Grotestraat 133 in Drunen" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Lazka: bouw, renovatie en elektrotechniek in één team, uit Drunen" }],
   },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#141414",
+  themeColor: "#ffffff",
 };
 
-const jsonLd = {
+const org = {
   "@context": "https://schema.org",
   "@type": "GeneralContractor",
+  "@id": `${site.url}/#lazka`,
   name: site.name,
   url: site.url,
   email: site.email,
   telephone: site.phone,
   logo: `${site.url}/icon.svg`,
-  image: `${site.url}/images/grotestraat-133-impressie.webp`,
+  image: `${site.url}/og.png`,
+  slogan: "We are builders.",
   address: {
     "@type": "PostalAddress",
     streetAddress: site.street,
@@ -51,6 +56,7 @@ const jsonLd = {
     addressCountry: "NL",
   },
   areaServed: site.towns.map((name) => ({ "@type": "City", name })),
+  knowsAbout: services.map((s) => s.title),
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -63,12 +69,13 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="nl" className={`${archivo.variable} ${inter.variable} ${plexMono.variable}`}>
+    <html lang="nl" className={archivo.variable}>
       <body>
         <Header />
         <main id="inhoud">{children}</main>
         <Footer />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <ActionBar />
+        <JsonLd data={org} />
       </body>
     </html>
   );
