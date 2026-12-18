@@ -1678,8 +1678,9 @@ dd {
   .here {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* Phones and tablets: the map first, so it is seen in full on arrival. */
   .here__map {
-    order: 2;
+    order: -1;
   }
 }
 
