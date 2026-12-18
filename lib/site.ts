@@ -17,7 +17,7 @@ export const site = {
     ["Zondag", "Gesloten"],
   ] as const,
   towns: ["Drunen", "'s-Hertogenbosch", "Heusden", "Waalwijk", "Vught", "Tilburg", "Oss", "Boxtel"],
-  /** Fill in when known; the footer and over-ons page show them only when set. */
-  kvk: "",
-  btw: "",
+  /** Shown in the footer and on the over-ons page (KvK and BTW from Kerim, 2026-12-18). */
+  kvk: "42083301",
+  btw: "NL869630623B01",
 };
