@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
 
+// This branch is a design concept: keep it out of search engines.
 export default function robots(): MetadataRoute.Robots {
-  return { rules: [{ userAgent: "*", allow: "/" }], sitemap: `${site.url}/sitemap.xml` };
+  return { rules: [{ userAgent: "*", disallow: "/" }] };
 }
